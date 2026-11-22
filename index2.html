@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Guide Étudiant Algérie-France — Portail Complet & Assistant IA</title>
+    <title>Guide Étudiant Algérie-France — Portail Complet & Aide Rapide</title>
     <link rel="icon" type="image/png" href="favicon.png">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
@@ -146,28 +146,21 @@
         .emergency-card { background: white; padding: 0.9rem; border-radius: 0.6rem; border: 1px solid #ffe4e6; text-align: center; }
         .emergency-card strong { display: block; font-size: 1.1rem; color: #e11d48; }
 
-        /* --- STYLES DU CHATBOT IA GEMINI (FLOTTANT) --- */
+        /* --- ASSISTANT LOCAL INSTANTANÉ (SANS CLÉ API NI APPEL RÉSEAU) --- */
         .chat-toggle-btn { position: fixed; bottom: 20px; right: 20px; background: var(--primary); color: white; border: none; width: 58px; height: 58px; border-radius: 50%; font-size: 1.7rem; cursor: pointer; box-shadow: 0 10px 25px rgba(219, 39, 119, 0.35); z-index: 1001; display: flex; align-items: center; justify-content: center; transition: transform 0.2s; }
         .chat-toggle-btn:hover { transform: scale(1.08); }
-        .chat-window { position: fixed; bottom: 90px; right: 20px; width: 360px; max-width: calc(100vw - 40px); height: 520px; max-height: calc(100vh - 120px); background: white; border: 1px solid var(--border-color); border-radius: 1rem; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.15); display: none; flex-direction: column; z-index: 1002; overflow: hidden; animation: slideUp 0.3s ease-out; }
+        .chat-window { position: fixed; bottom: 90px; right: 20px; width: 360px; max-width: calc(100vw - 40px); height: 480px; max-height: calc(100vh - 120px); background: white; border: 1px solid var(--border-color); border-radius: 1rem; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.15); display: none; flex-direction: column; z-index: 1002; overflow: hidden; animation: slideUp 0.25s ease-out; }
         .chat-window.open { display: flex; }
-        @keyframes slideUp { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
         .chat-header { background: var(--primary); color: white; padding: 0.9rem 1rem; font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
-        .chat-header-actions { display: flex; align-items: center; gap: 0.5rem; }
-        .api-config-btn { background: rgba(255,255,255,0.2); border: none; color: white; font-size: 0.75rem; padding: 0.3rem 0.6rem; border-radius: 0.4rem; cursor: pointer; }
-        .api-config-btn:hover { background: rgba(255,255,255,0.35); }
         .close-chat { background: none; border: none; color: white; font-size: 1.3rem; cursor: pointer; line-height: 1; }
-        .api-bar { background: #fff1f2; padding: 0.6rem 0.8rem; border-bottom: 1px solid #fecdd3; display: none; gap: 0.4rem; align-items: center; }
-        .api-bar.show { display: flex; }
-        .api-bar input { flex: 1; padding: 0.4rem 0.6rem; font-size: 0.8rem; border-radius: 0.4rem; border: 1px solid #fda4af; }
-        .api-bar button { background: var(--primary); color: white; border: none; padding: 0.4rem 0.7rem; border-radius: 0.4rem; font-size: 0.8rem; cursor: pointer; font-weight: 600; }
         .chat-messages { flex: 1; padding: 1rem; overflow-y: auto; display: flex; flex-direction: column; gap: 0.8rem; background: #fafaf9; }
-        .message { max-width: 82%; padding: 0.7rem 1rem; border-radius: 0.8rem; font-size: 0.9rem; line-height: 1.45; white-space: pre-wrap; }
+        .message { max-width: 84%; padding: 0.7rem 1rem; border-radius: 0.8rem; font-size: 0.9rem; line-height: 1.45; white-space: pre-wrap; }
         .message.user { background: var(--primary); color: white; align-self: flex-end; border-bottom-right-radius: 0.2rem; }
         .message.ai { background: white; color: var(--text-color); align-self: flex-start; border: 1px solid #e7e5e4; border-bottom-left-radius: 0.2rem; }
         
         .chat-suggestions { padding: 0.5rem 0.8rem; background: #fff; border-top: 1px solid #f0f0f0; display: flex; gap: 0.4rem; overflow-x: auto; white-space: nowrap; }
-        .suggestion-chip { background: #fdf2f8; color: var(--primary); border: 1px solid #fbcfe8; padding: 0.3rem 0.6rem; border-radius: 1rem; font-size: 0.75rem; cursor: pointer; font-weight: 500; }
+        .suggestion-chip { background: #fdf2f8; color: var(--primary); border: 1px solid #fbcfe8; padding: 0.3rem 0.65rem; border-radius: 1rem; font-size: 0.75rem; cursor: pointer; font-weight: 500; }
         .suggestion-chip:hover { background: var(--primary); color: white; }
 
         .chat-input-area { padding: 0.8rem; background: white; border-top: 1px solid #e7e5e4; display: flex; gap: 0.5rem; }
@@ -203,31 +196,25 @@
         </div>
     </div>
 
-    <!-- BOUTON ET FENÊTRE CHATBOT IA GEMINI -->
-    <button class="chat-toggle-btn" onclick="toggleChat()" title="Assistant IA">💬</button>
+    <!-- BOUTON ET FENÊTRE D'AIDE LOCALE INSTANTANÉE -->
+    <button class="chat-toggle-btn" onclick="toggleChat()" title="Aide Rapide">💬</button>
     <div class="chat-window" id="chat-window">
         <div class="chat-header">
-            <span>🌸 Assistant Virtuel IA</span>
-            <div class="chat-header-actions">
-                <button class="api-config-btn" onclick="toggleApiConfig()" title="Configurer la clé API">⚙️ Clé API</button>
-                <button class="close-chat" onclick="toggleChat()">×</button>
-            </div>
-        </div>
-        <div class="api-bar" id="api-bar">
-            <input type="password" id="api-key-input" placeholder="Colle ta clé API Gemini ici...">
-            <button onclick="saveApiKey()">OK</button>
+            <span>🌸 Aide Rapide (Sans API)</span>
+            <button class="close-chat" onclick="toggleChat()">×</button>
         </div>
         <div class="chat-messages" id="chat-messages">
-            <div class="message ai">Bonjour ! Je suis ton assistant virtuel expert du Guide Étudiant Algérie-France. Pose-moi n'importe quelle question sur Campus France, le visa, la CAF ou la vie quotidienne !</div>
+            <div class="message ai">Bonjour ! Je réponds instantanément sans connexion externe sur la CAF, les 803h de travail, l'ANEF, le logement ou la CVEC. Clique sur un thème ou écris un mot-clé.</div>
         </div>
         <div class="chat-suggestions">
-            <span class="suggestion-chip" onclick="sendPresetQuery('Comment faire ma demande CAF ?')">CAF</span>
-            <span class="suggestion-chip" onclick="sendPresetQuery('Quelles sont les règles de travail pour un étudiant algérien ?')">Règles travail (803h)</span>
-            <span class="suggestion-chip" onclick="sendPresetQuery('Comment renouveler mon titre de séjour sur l\'ANEF ?')">Renouvellement ANEF</span>
+            <span class="suggestion-chip" onclick="sendPresetQuery('CAF')">CAF</span>
+            <span class="suggestion-chip" onclick="sendPresetQuery('803h travail')">Règles travail (803h)</span>
+            <span class="suggestion-chip" onclick="sendPresetQuery('ANEF')">Renouvellement ANEF</span>
+            <span class="suggestion-chip" onclick="sendPresetQuery('CVEC')">CVEC</span>
         </div>
         <div class="chat-input-area">
-            <input type="text" id="chat-input" placeholder="Pose ta question ici..." onkeypress="handleChatKey(event)">
-            <button onclick="sendChatMessage()">Envoyer</button>
+            <input type="text" id="chat-input" placeholder="Ex : caf, 803h, anef, logement..." onkeypress="handleChatKey(event)">
+            <button onclick="sendChatMessage()">OK</button>
         </div>
     </div>
 
@@ -504,7 +491,7 @@
             <ul id="todo-list" class="todo-list"></ul>
         </div>
 
-        <!-- FORMULAIRE DE CONTACT DIRECT (Connecté à Formspree pour recevoir sur tamazightaoudia29@gmail.com) -->
+        <!-- FORMULAIRE DE CONTACT DIRECT (Connecté à Formspree) -->
         <div class="tool-card" style="margin-top: 2rem;">
             <h3>✉️ Contact & Support Direct</h3>
             <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">Une question spécifique ou un retour sur le site ? Écris-nous.</p>
@@ -542,30 +529,46 @@
             btn.classList.add('active');
         }
 
-        // --- SCRIPT CHATBOT IA GEMINI (AVEC REPLI AUTOMATIQUE 3.8-FLASH / 2.5-FLASH) ---
+        // --- ASSISTANT LOCAL INSTANTANÉ (SANS CLÉ API NI APPEL RÉSEAU) ---
+        const localKnowledge = [
+            {
+                keywords: ["caf", "apl", "aide logement", "loyer"],
+                answer: "Demande d'APL (CAF) : fais la demande en ligne dès ton emménagement effectif avec ton bail ou attestation de logement, ton RIB français et tes pièces d'identité."
+            },
+            {
+                keywords: ["803", "travail", "job", "heures", "emploi"],
+                answer: "Travail étudiant (étudiant algérien) : la limite est fixée à 803 heures par an (50 % de la durée légale annuelle), sauf dérogation ou statut particulier."
+            },
+            {
+                keywords: ["anef", "titre", "sejour", "séjour", "renouvellement", "visa"],
+                answer: "Renouvellement sur l'ANEF : dépose ta demande en ligne environ 3 mois avant l'expiration de ton titre ou VLS-TS actuel."
+            },
+            {
+                keywords: ["cvec", "inscription", "universite", "université"],
+                answer: "CVEC : attestation à régler avant l'inscription universitaire (sauf cas d'exonération comme les boursiers), puis à télécharger pour ton inscription."
+            },
+            {
+                keywords: ["logement", "visale", "crous", "garant"],
+                answer: "Logement : vérifie les résidences CROUS, les résidences étudiantes privées et demande la garantie gratuite Visale (Action Logement) si tu loues dans le privé."
+            },
+            {
+                keywords: ["budget", "cout", "coût", "argent"],
+                answer: "Budget : utilise l'onglet « Vie Quotidienne & Outils » pour simuler loyer, charges, transport, courses et assurances."
+            }
+        ];
+
+        function getLocalReply(rawText) {
+            const q = rawText.toLowerCase();
+            for (const entry of localKnowledge) {
+                if (entry.keywords.some(kw => q.includes(kw))) {
+                    return entry.answer;
+                }
+            }
+            return "Je n'ai pas de réponse détaillée sur ce mot-clé en mode local. Essaie « CAF », « 803h », « ANEF », « CVEC » ou « logement », ou utilise le formulaire de contact plus bas.";
+        }
+
         function toggleChat() {
-            const chatWindow = document.getElementById('chat-window');
-            chatWindow.classList.toggle('open');
-            const savedKey = localStorage.getItem('gemini_api_key');
-            if (!savedKey && chatWindow.classList.contains('open')) {
-                document.getElementById('api-bar').classList.add('show');
-            }
-        }
-
-        function toggleApiConfig() {
-            const apiBar = document.getElementById('api-bar');
-            apiBar.classList.toggle('show');
-            const savedKey = localStorage.getItem('gemini_api_key') || '';
-            document.getElementById('api-key-input').value = savedKey;
-        }
-
-        function saveApiKey() {
-            const key = document.getElementById('api-key-input').value.trim();
-            if (key) {
-                localStorage.setItem('gemini_api_key', key);
-                document.getElementById('api-bar').classList.remove('show');
-                appendMessage('ai', "✅ Clé API enregistrée dans ton navigateur ! Tu peux maintenant poser tes questions.");
-            }
+            document.getElementById('chat-window').classList.toggle('open');
         }
 
         function appendMessage(sender, text) {
@@ -575,7 +578,6 @@
             msgDiv.innerText = text;
             chatMessages.appendChild(msgDiv);
             chatMessages.scrollTop = chatMessages.scrollHeight;
-            return msgDiv;
         }
 
         function handleChatKey(e) {
@@ -589,58 +591,14 @@
             sendChatMessage();
         }
 
-        async function callGeminiWithFallback(apiKey, promptText) {
-            const models = ["gemini-3.8-flash", "gemini-2.5-flash"];
-            let lastError = null;
-
-            for (const model of models) {
-                const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
-                const response = await fetch(url, {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({
-                        contents: [
-                            { role: "user", parts: [{ text: promptText }] }
-                        ]
-                    })
-                });
-
-                const data = await response.json();
-                if (!data.error && data.candidates?.[0]?.content?.parts?.[0]?.text) {
-                    return data.candidates[0].content.parts[0].text;
-                }
-                lastError = data.error?.message || `Échec avec ${model}`;
-            }
-
-            throw new Error(lastError || "Aucun modèle disponible");
-        }
-
-        async function sendChatMessage() {
+        function sendChatMessage() {
             const inputField = document.getElementById('chat-input');
             const userText = inputField.value.trim();
             if (!userText) return;
 
-            const apiKey = localStorage.getItem('gemini_api_key');
-            if (!apiKey) {
-                document.getElementById('api-bar').classList.add('show');
-                appendMessage('ai', "⚠️ Configure d'abord ta clé API Gemini dans la barre ci-dessus (bouton ⚙️ Clé API) pour activer l'assistant.");
-                return;
-            }
-
             appendMessage('user', userText);
             inputField.value = '';
-
-            const loadingDiv = appendMessage('ai', "Réflexion en cours...");
-
-            try {
-                const systemInstruction = "Tu es l'assistant virtuel expert du Guide Étudiant Algérie-France. Réponds précisément et chaleureusement aux questions en te basant sur les démarches officielles (Campus France Algérie, TCF, Visa TLScontact, Visale, CAF, Crous, ANEF) et rappelle que l'étudiant algérien a droit à 803h de travail par an.";
-                const fullPrompt = `${systemInstruction}\n\nQuestion de l'étudiant : ${userText}`;
-                const reply = await callGeminiWithFallback(apiKey, fullPrompt);
-                loadingDiv.innerText = reply;
-            } catch (error) {
-                loadingDiv.innerText = "Erreur API : " + error.message;
-            }
-            document.getElementById('chat-messages').scrollTop = document.getElementById('chat-messages').scrollHeight;
+            appendMessage('ai', getLocalReply(userText));
         }
 
         // --- AUTHENTIFICATION SÉCURISÉE AVEC MOT DE PASSE ---
@@ -892,7 +850,7 @@
                 });
                 
                 if (response.ok) {
-                    alert("✅ Merci ! Ton message a bien été envoyé directement sur la boîte mail du support (tamazightaoudia29@gmail.com).");
+                    alert("✅ Merci ! Ton message a bien été envoyé directement sur la boîte mail du support.");
                     form.reset();
                 } else {
                     alert("⚠️ Une erreur est survenue lors de l'envoi. Réessaie plus tard.");
