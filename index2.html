@@ -146,21 +146,21 @@
         .emergency-card { background: white; padding: 0.9rem; border-radius: 0.6rem; border: 1px solid #ffe4e6; text-align: center; }
         .emergency-card strong { display: block; font-size: 1.1rem; color: #e11d48; }
 
-        /* --- ASSISTANT LOCAL INSTANTANÉ (SANS CLÉ API NI APPEL RÉSEAU) --- */
+        /* --- ASSISTANT LOCAL ENRICHI (SANS CLÉ API NI APPEL RÉSEAU) --- */
         .chat-toggle-btn { position: fixed; bottom: 20px; right: 20px; background: var(--primary); color: white; border: none; width: 58px; height: 58px; border-radius: 50%; font-size: 1.7rem; cursor: pointer; box-shadow: 0 10px 25px rgba(219, 39, 119, 0.35); z-index: 1001; display: flex; align-items: center; justify-content: center; transition: transform 0.2s; }
         .chat-toggle-btn:hover { transform: scale(1.08); }
-        .chat-window { position: fixed; bottom: 90px; right: 20px; width: 360px; max-width: calc(100vw - 40px); height: 480px; max-height: calc(100vh - 120px); background: white; border: 1px solid var(--border-color); border-radius: 1rem; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.15); display: none; flex-direction: column; z-index: 1002; overflow: hidden; animation: slideUp 0.25s ease-out; }
+        .chat-window { position: fixed; bottom: 90px; right: 20px; width: 375px; max-width: calc(100vw - 40px); height: 500px; max-height: calc(100vh - 120px); background: white; border: 1px solid var(--border-color); border-radius: 1rem; box-shadow: 0 20px 25px -5px rgba(0,0,0,0.15); display: none; flex-direction: column; z-index: 1002; overflow: hidden; animation: slideUp 0.25s ease-out; }
         .chat-window.open { display: flex; }
         @keyframes slideUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
         .chat-header { background: var(--primary); color: white; padding: 0.9rem 1rem; font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
         .close-chat { background: none; border: none; color: white; font-size: 1.3rem; cursor: pointer; line-height: 1; }
         .chat-messages { flex: 1; padding: 1rem; overflow-y: auto; display: flex; flex-direction: column; gap: 0.8rem; background: #fafaf9; }
-        .message { max-width: 84%; padding: 0.7rem 1rem; border-radius: 0.8rem; font-size: 0.9rem; line-height: 1.45; white-space: pre-wrap; }
+        .message { max-width: 85%; padding: 0.75rem 1rem; border-radius: 0.8rem; font-size: 0.88rem; line-height: 1.45; white-space: pre-wrap; }
         .message.user { background: var(--primary); color: white; align-self: flex-end; border-bottom-right-radius: 0.2rem; }
         .message.ai { background: white; color: var(--text-color); align-self: flex-start; border: 1px solid #e7e5e4; border-bottom-left-radius: 0.2rem; }
         
         .chat-suggestions { padding: 0.5rem 0.8rem; background: #fff; border-top: 1px solid #f0f0f0; display: flex; gap: 0.4rem; overflow-x: auto; white-space: nowrap; }
-        .suggestion-chip { background: #fdf2f8; color: var(--primary); border: 1px solid #fbcfe8; padding: 0.3rem 0.65rem; border-radius: 1rem; font-size: 0.75rem; cursor: pointer; font-weight: 500; }
+        .suggestion-chip { background: #fdf2f8; color: var(--primary); border: 1px solid #fbcfe8; padding: 0.3rem 0.65rem; border-radius: 1rem; font-size: 0.74rem; cursor: pointer; font-weight: 500; }
         .suggestion-chip:hover { background: var(--primary); color: white; }
 
         .chat-input-area { padding: 0.8rem; background: white; border-top: 1px solid #e7e5e4; display: flex; gap: 0.5rem; }
@@ -196,24 +196,30 @@
         </div>
     </div>
 
-    <!-- BOUTON ET FENÊTRE D'AIDE LOCALE INSTANTANÉE -->
-    <button class="chat-toggle-btn" onclick="toggleChat()" title="Aide Rapide">💬</button>
+    <!-- BOUTON ET FENÊTRE D'AIDE LOCALE ENRICHIE -->
+    <button class="chat-toggle-btn" onclick="toggleChat()" title="Guide Rapide">💬</button>
     <div class="chat-window" id="chat-window">
         <div class="chat-header">
-            <span>🌸 Aide Rapide (Sans API)</span>
+            <span>🌸 Guide Rapide (100% Local)</span>
             <button class="close-chat" onclick="toggleChat()">×</button>
         </div>
         <div class="chat-messages" id="chat-messages">
-            <div class="message ai">Bonjour ! Je réponds instantanément sans connexion externe sur la CAF, les 803h de travail, l'ANEF, le logement ou la CVEC. Clique sur un thème ou écris un mot-clé.</div>
+            <div class="message ai">Bonjour ! Je suis ton assistant local sans connexion externe. Pose une question ou clique sur un thème : Campus France, TCF, Visa, AVI/Garant, Logement/Visale, CAF, 803h travail, ANEF, CVEC, Santé, Banque/Téléphone, Budget ou Urgences.</div>
         </div>
         <div class="chat-suggestions">
-            <span class="suggestion-chip" onclick="sendPresetQuery('CAF')">CAF</span>
-            <span class="suggestion-chip" onclick="sendPresetQuery('803h travail')">Règles travail (803h)</span>
-            <span class="suggestion-chip" onclick="sendPresetQuery('ANEF')">Renouvellement ANEF</span>
-            <span class="suggestion-chip" onclick="sendPresetQuery('CVEC')">CVEC</span>
+            <span class="suggestion-chip" onclick="sendPresetQuery('803h travail')">803h travail</span>
+            <span class="suggestion-chip" onclick="sendPresetQuery('CAF APL')">CAF & APL</span>
+            <span class="suggestion-chip" onclick="sendPresetQuery('Campus France TCF')">Campus France & TCF</span>
+            <span class="suggestion-chip" onclick="sendPresetQuery('Visa TLScontact AVI')">Visa & Finances</span>
+            <span class="suggestion-chip" onclick="sendPresetQuery('Logement Visale CROUS')">Logement & Visale</span>
+            <span class="suggestion-chip" onclick="sendPresetQuery('ANEF renouvellement')">ANEF</span>
+            <span class="suggestion-chip" onclick="sendPresetQuery('CVEC inscription')">CVEC</span>
+            <span class="suggestion-chip" onclick="sendPresetQuery('Santé Ameli SantéPsy')">Santé</span>
+            <span class="suggestion-chip" onclick="sendPresetQuery('Banque téléphone')">Banque & Tél</span>
+            <span class="suggestion-chip" onclick="sendPresetQuery('Urgences')">Urgences</span>
         </div>
         <div class="chat-input-area">
-            <input type="text" id="chat-input" placeholder="Ex : caf, 803h, anef, logement..." onkeypress="handleChatKey(event)">
+            <input type="text" id="chat-input" placeholder="Pose ta question ou tape un mot-clé..." onkeypress="handleChatKey(event)">
             <button onclick="sendChatMessage()">OK</button>
         </div>
     </div>
@@ -529,42 +535,101 @@
             btn.classList.add('active');
         }
 
-        // --- ASSISTANT LOCAL INSTANTANÉ (SANS CLÉ API NI APPEL RÉSEAU) ---
+        // --- ASSISTANT LOCAL ENRICHI (SANS CLÉ API NI APPEL RÉSEAU) ---
         const localKnowledge = [
             {
-                keywords: ["caf", "apl", "aide logement", "loyer"],
-                answer: "Demande d'APL (CAF) : fais la demande en ligne dès ton emménagement effectif avec ton bail ou attestation de logement, ton RIB français et tes pièces d'identité."
+                keywords: ["caf", "apl", "aide logement", "loyer", "allocation", "rib", "quittance"],
+                answer: "• Demande d'APL (CAF) : fais la demande en ligne dès ton emménagement effectif (ne pas attendre le premier loyer).\n• Pièces fréquentes : bail ou attestation de logement, RIB français, passeport/titre de séjour, justificatifs de ressources.\n• Astuce : garde chaque mois ta quittance de loyer et signale tout changement d'adresse ou de logement."
             },
             {
-                keywords: ["803", "travail", "job", "heures", "emploi"],
-                answer: "Travail étudiant (étudiant algérien) : la limite est fixée à 803 heures par an (50 % de la durée légale annuelle), sauf dérogation ou statut particulier."
+                keywords: ["803", "travail", "job", "heures", "emploi", "mi-temps", "salarie", "salarié", "contrat"],
+                answer: "• Règle étudiant algérien : tu peux travailler dans la limite de 803 heures par an (50 % de la durée légale annuelle), selon les conditions de ton titre/autorisation.\n• Recherche : CV clair en français (1 page), lettre de motivation ciblée, candidatures en restauration, commerce/caisse, logistique ou jobs sur campus.\n• Rappels : priorise tes cours/examens et vérifie les clauses de ton contrat de travail."
             },
             {
-                keywords: ["anef", "titre", "sejour", "séjour", "renouvellement", "visa"],
-                answer: "Renouvellement sur l'ANEF : dépose ta demande en ligne environ 3 mois avant l'expiration de ton titre ou VLS-TS actuel."
+                keywords: ["anef", "titre", "sejour", "séjour", "renouvellement", "carte", "prefecture", "préfecture"],
+                answer: "• Renouvellement sur l'ANEF : dépose ton dossier en ligne environ 3 mois avant l'expiration de ton titre ou VLS-TS actuel.\n• Préparation : rassemble passeport, titre actuel, justificatif de domicile récent, attestation de scolarité/inscription, justificatifs de ressources et d'assiduité.\n• Conseil : garde des copies de chaque reçu/attestation de dépôt téléchargé."
             },
             {
-                keywords: ["cvec", "inscription", "universite", "université"],
-                answer: "CVEC : attestation à régler avant l'inscription universitaire (sauf cas d'exonération comme les boursiers), puis à télécharger pour ton inscription."
+                keywords: ["campus france", "etudes en france", "entretien", "pedagogique", "panier", "formation", "master", "licence"],
+                answer: "• Campus France Algérie : crée ton compte sur la plateforme dédiée, remplis ton parcours, tes motivations et tes vœux dans les délais.\n• Entretien pédagogique : prépare la cohérence entre ton parcours, ton projet d'études et ton projet professionnel, avec des justificatifs propres et lisibles.\n• Astuce : anticipe les délais de traduction et de légalisation/authentification si demandés."
             },
             {
-                keywords: ["logement", "visale", "crous", "garant"],
-                answer: "Logement : vérifie les résidences CROUS, les résidences étudiantes privées et demande la garantie gratuite Visale (Action Logement) si tu loues dans le privé."
+                keywords: ["tcf", "institut francais", "institut français", "francais", "français", "langue", "test"],
+                answer: "• Test de langue (TCF) : inscris-toi à l'avance auprès de l'Institut Français d'Algérie, car les sessions se remplissent vite.\n• Préparation : entraîne-toi à la compréhension orale/écrite, à l'expression et au temps imparti, puis conserve bien ton attestation de résultats."
             },
             {
-                keywords: ["budget", "cout", "coût", "argent"],
-                answer: "Budget : utilise l'onglet « Vie Quotidienne & Outils » pour simuler loyer, charges, transport, courses et assurances."
+                keywords: ["visa", "tlscontact", "france-visas", "passeport", "consulat", "rdv"],
+                answer: "• Procédure Visa : remplis le formulaire officiel sur France-Visas, puis prends rendez-vous via TLScontact selon les instructions en vigueur.\n• Dossier : vérifie soigneusement la cohérence entre tes formulaires, ton admission, ton logement et tes justificatifs financiers."
+            },
+            {
+                keywords: ["avi", "garant", "financier", "ressources", "compte bloque", "compte bloqué", "bourse", "prise en charge"],
+                answer: "• Prise en charge financière : selon ta situation, tu peux présenter une attestation de virement irrévocable / compte bloqué (AVI), la garantie d'un garant ou une attestation de bourse.\n• Conseil : vérifie le montant mensuel minimal exigé pour l'année en cours et prévois une marge pour l'installation."
+            },
+            {
+                keywords: ["logement", "visale", "crous", "garant", "bail", "residence", "résidence", "colocation", "studio"],
+                answer: "• Logement étudiant : demande un logement CROUS via le DSE/plateforme dédiée, explore les résidences étudiantes privées ou la colocation.\n• Garantie Visale : demande la caution gratuite Visale (Action Logement) avant de signer un bail dans le privé.\n• Avant de signer : vérifie le montant du loyer, les charges, le dépôt de garantie et souscris une assurance habitation."
+            },
+            {
+                keywords: ["cvec", "inscription", "universite", "université", "fac", "etudiant", "étudiant"],
+                answer: "• CVEC : la Contribution de Vie Étudiante et de Campus doit être réglée ou exonérée (ex. boursiers) avant l'inscription administrative à l'université.\n• Télécharge bien ton attestation CVEC : elle te sera demandée pour finaliser ton inscription."
+            },
+            {
+                keywords: ["sante", "santé", "ameli", "securite sociale", "sécurité sociale", "medecin", "médecin", "mutuelle", "psy", "santepsy"],
+                answer: "• Assurance maladie : crée ton compte Ameli une fois installé en France pour suivre tes remboursements de soins.\n• Soins & soutien : consulte un médecin généraliste, envisage une complémentaire santé (mutuelle) selon tes besoins, et utilise SantéPsy Étudiant si tu as besoin d'un soutien psychologique."
+            },
+            {
+                keywords: ["banque", "telephone", "téléphone", "forfait", "sim", "carte bancaire", "mobile"],
+                answer: "• Banque & Téléphone : ouvre un compte adapté aux étudiants et choisis un forfait mobile clair sans mauvaises surprises.\n• Astuce : garde ton RIB accessible pour la CAF, ton employeur ou tes remboursements, et compare les offres sans engagement ou avec parrainage."
+            },
+            {
+                keywords: ["budget", "cout", "coût", "argent", "depenses", "dépenses", "navigo", "transport", "courses"],
+                answer: "• Budget mensuel : additionne loyer, charges/énergie, transport (ex. forfait étudiant), alimentation, assurance habitation/santé et téléphone.\n• Outil : ouvre l'onglet « Vie Quotidienne & Outils » pour tester tes propres montants dans le simulateur de budget."
+            },
+            {
+                keywords: ["cv", "lettre", "motivation", "stage", "alternance", "bibliotheque", "bibliothèque", "sport", "culture"],
+                answer: "• Candidatures & Vie de campus : adapte ton CV et ta lettre de motivation à chaque poste ou stage, profite des bibliothèques universitaires/publiques, du sport universitaire (SUAPS) et des bons plans culturels."
+            },
+            {
+                keywords: ["urgence", "urgences", "112", "15", "17", "18", "police", "samu", "pompiers", "danger"],
+                answer: "• Numéros d'urgence en France :\n- 112 : Urgence européenne (gratuit)\n- 15 : SAMU (urgences médicales)\n- 17 : Police\n- 18 : Pompiers"
             }
         ];
 
+        function normalizeText(text) {
+            return text
+                .toLowerCase()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "");
+        }
+
         function getLocalReply(rawText) {
-            const q = rawText.toLowerCase();
+            const normalizedQuery = normalizeText(rawText);
+            const queryWords = normalizedQuery.split(/[^a-z0-9]+/).filter(Boolean);
+
+            let bestEntry = null;
+            let bestScore = 0;
+
             for (const entry of localKnowledge) {
-                if (entry.keywords.some(kw => q.includes(kw))) {
-                    return entry.answer;
+                let score = 0;
+                for (const kw of entry.keywords) {
+                    const normKw = normalizeText(kw);
+                    if (normalizedQuery.includes(normKw)) {
+                        score += normKw.length >= 4 ? 3 : 2;
+                    } else if (queryWords.some(w => w.length >= 3 && normKw.includes(w))) {
+                        score += 1;
+                    }
+                }
+                if (score > bestScore) {
+                    bestScore = score;
+                    bestEntry = entry;
                 }
             }
-            return "Je n'ai pas de réponse détaillée sur ce mot-clé en mode local. Essaie « CAF », « 803h », « ANEF », « CVEC » ou « logement », ou utilise le formulaire de contact plus bas.";
+
+            if (bestEntry && bestScore > 0) {
+                return bestEntry.answer;
+            }
+
+            return "Je n'ai pas trouvé de correspondance précise pour cette question en mode local.\n\nEssaie avec des mots-clés comme : CAF, 803h, ANEF, Campus France, TCF, Visa, AVI, Logement, Visale, CVEC, Santé, Banque, Budget ou Urgences, ou écris-nous via le formulaire de contact.";
         }
 
         function toggleChat() {
