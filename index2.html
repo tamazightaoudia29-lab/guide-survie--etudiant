@@ -542,7 +542,7 @@
             btn.classList.add('active');
         }
 
-        // --- SCRIPT CHATBOT IA GEMINI (AVEC REPLI AUTOMATIQUE 2.5-FLASH / 2.0-FLASH) ---
+        // --- SCRIPT CHATBOT IA GEMINI (AVEC REPLI AUTOMATIQUE 3.8-FLASH / 2.5-FLASH) ---
         function toggleChat() {
             const chatWindow = document.getElementById('chat-window');
             chatWindow.classList.toggle('open');
@@ -590,7 +590,7 @@
         }
 
         async function callGeminiWithFallback(apiKey, promptText) {
-            const models = ["gemini-2.5-flash", "gemini-2.0-flash"];
+            const models = ["gemini-3.8-flash", "gemini-2.5-flash"];
             let lastError = null;
 
             for (const model of models) {
