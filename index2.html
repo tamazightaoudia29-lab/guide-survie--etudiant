@@ -446,7 +446,7 @@
                     <h3>🤝 Solidarité & Emploi Étudiant</h3>
                     <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">Bons plans et législation en France.</p>
                     <ul style="font-size: 0.88rem; color: var(--text-muted); padding-left: 1.2rem; line-height: 1.6;">
-                        <li><strong>Travail étudiant (Règle spécifique) :</strong> En tant qu'étudiant algérien, tu as le droit de travailler dans la limite de **803 heures par an** (soit 50% de la durée légale).</li>
+                        <li><strong>Travail étudiant (Règle spécifique) :</strong> En tant qu'étudiant algérien, tu as le droit de travailler dans la limite de <strong>803 heures par an</strong> (soit 50% de la durée légale).</li>
                         <li><strong>Aide alimentaire :</strong> Épiceries solidaires (Linkee, Cop1, Restos du Cœur étudiants) pour des paniers gratuits ou à très bas coût.</li>
                         <li><strong>Santé psychologique :</strong> Dispositif <a href="https://santepsy.etudiant.gouv.fr/" target="_blank">SantéPsy Étudiant</a> (séances gratuites avec un psychologue partenaire).</li>
                     </ul>
@@ -485,7 +485,7 @@
                         </div>
                         <div class="faq-item">
                             <button class="faq-question" onclick="toggleFaq(this)">Quand anticiper mon renouvellement de titre de séjour ? <span>▼</span></button>
-                            <div class="faq-answer">Il faut déposer ton dossier sur la plateforme ANEF **3 mois avant** la date d'expiration de ton visa/titre actuel.</div>
+                            <div class="faq-answer">Il faut déposer ton dossier sur la plateforme ANEF <strong>3 mois avant</strong> la date d'expiration de ton visa/titre actuel.</div>
                         </div>
                     </div>
                 </div>
@@ -504,7 +504,7 @@
             <ul id="todo-list" class="todo-list"></ul>
         </div>
 
-        <!-- FORMULAIRE DE CONTACT DIRECT -->
+        <!-- FORMULAIRE DE CONTACT DIRECT (Connecté à Formspree pour recevoir sur tamazightaoudia29@gmail.com) -->
         <div class="tool-card" style="margin-top: 2rem;">
             <h3>✉️ Contact & Support Direct</h3>
             <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">Une question spécifique ou un retour sur le site ? Écris-nous.</p>
@@ -542,7 +542,7 @@
             btn.classList.add('active');
         }
 
-        // --- SCRIPT CHATBOT IA GEMINI (MODÈLE STABLE 1.5-FLASH) ---
+        // --- SCRIPT CHATBOT IA GEMINI (AVEC REPLI AUTOMATIQUE 2.5-FLASH / 2.0-FLASH) ---
         function toggleChat() {
             const chatWindow = document.getElementById('chat-window');
             chatWindow.classList.toggle('open');
@@ -589,6 +589,32 @@
             sendChatMessage();
         }
 
+        async function callGeminiWithFallback(apiKey, promptText) {
+            const models = ["gemini-2.5-flash", "gemini-2.0-flash"];
+            let lastError = null;
+
+            for (const model of models) {
+                const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
+                const response = await fetch(url, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        contents: [
+                            { role: "user", parts: [{ text: promptText }] }
+                        ]
+                    })
+                });
+
+                const data = await response.json();
+                if (!data.error && data.candidates?.[0]?.content?.parts?.[0]?.text) {
+                    return data.candidates[0].content.parts[0].text;
+                }
+                lastError = data.error?.message || `Échec avec ${model}`;
+            }
+
+            throw new Error(lastError || "Aucun modèle disponible");
+        }
+
         async function sendChatMessage() {
             const inputField = document.getElementById('chat-input');
             const userText = inputField.value.trim();
@@ -607,27 +633,12 @@
             const loadingDiv = appendMessage('ai', "Réflexion en cours...");
 
             try {
-                const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`;
                 const systemInstruction = "Tu es l'assistant virtuel expert du Guide Étudiant Algérie-France. Réponds précisément et chaleureusement aux questions en te basant sur les démarches officielles (Campus France Algérie, TCF, Visa TLScontact, Visale, CAF, Crous, ANEF) et rappelle que l'étudiant algérien a droit à 803h de travail par an.";
-
-                const response = await fetch(url, {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({
-                        contents: [
-                            { role: "user", parts: [{ text: systemInstruction + "\n\nQuestion de l'étudiant : " + userText }] }
-                        ]
-                    })
-                });
-
-                const data = await response.json();
-                if (data.error) {
-                    loadingDiv.innerText = "Erreur API : " + data.error.message;
-                } else {
-                    loadingDiv.innerText = data.candidates[0].content.parts[0].text;
-                }
+                const fullPrompt = `${systemInstruction}\n\nQuestion de l'étudiant : ${userText}`;
+                const reply = await callGeminiWithFallback(apiKey, fullPrompt);
+                loadingDiv.innerText = reply;
             } catch (error) {
-                loadingDiv.innerText = "Désolé, une erreur réseau est survenue lors de la communication avec l'assistant IA.";
+                loadingDiv.innerText = "Erreur API : " + error.message;
             }
             document.getElementById('chat-messages').scrollTop = document.getElementById('chat-messages').scrollHeight;
         }
@@ -654,12 +665,10 @@
             
             if (!email || !password) return;
 
-            // Vérifier si un mot de passe existe déjà pour cet email dans localStorage
             const savedPassKey = `pass_${email}`;
             const existingPass = localStorage.getItem(savedPassKey);
 
             if (existingPass) {
-                // Un compte existe déjà, vérifions le mot de passe
                 if (existingPass === password) {
                     localStorage.setItem('v3_current_user', email);
                     updateUserUI(email);
@@ -671,7 +680,6 @@
                     alert("❌ Mot de passe incorrect pour cet email.");
                 }
             } else {
-                // Nouveau compte : enregistrer le mot de passe et connecter
                 localStorage.setItem(savedPassKey, password);
                 localStorage.setItem('v3_current_user', email);
                 updateUserUI(email);
