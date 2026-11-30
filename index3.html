@@ -1,0 +1,1888 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guide Étudiant Algérie-France — v4</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #fdfbf7;
+            --card-bg: #ffffff;
+            --soft-bg: #fafaf9;
+            --text-color: #2d2625;
+            --text-muted: #78716c;
+            --primary: #db2777;
+            --primary-hover: #be185d;
+            --primary-soft: #fdf2f8;
+            --accent: #10b981;
+            --border-color: #f5d0fe;
+            --line-color: #e7e5e4;
+            --shadow: 0 10px 25px -5px rgba(219, 39, 119, 0.08), 0 8px 10px -6px rgba(219, 39, 119, 0.06);
+        }
+
+        body.dark-mode {
+            --bg-color: #141115;
+            --card-bg: #1e1921;
+            --soft-bg: #27212b;
+            --text-color: #f5f5f4;
+            --text-muted: #a8a29e;
+            --primary: #ec4899;
+            --primary-hover: #db2777;
+            --primary-soft: #311929;
+            --border-color: #4a2540;
+            --line-color: #362e3a;
+            --shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.45);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0 0 95px 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        header {
+            width: 100%;
+            padding: 1.1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-sizing: border-box;
+            border-bottom: 1px solid var(--border-color);
+            background: var(--card-bg);
+            box-shadow: var(--shadow);
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            position: sticky;
+            top: 0;
+            z-index: 500;
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 1.15rem;
+            color: var(--primary);
+            letter-spacing: -0.02em;
+        }
+
+        .user-panel {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.88rem;
+            font-weight: 600;
+            flex-wrap: wrap;
+        }
+
+        .theme-btn {
+            background: var(--soft-bg);
+            color: var(--text-color);
+            border: 1px solid var(--line-color);
+            padding: 0.48rem 0.8rem;
+            border-radius: 0.55rem;
+            cursor: pointer;
+            font-size: 0.84rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .theme-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .login-trigger-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.52rem 1rem;
+            border-radius: 0.55rem;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: background-color 0.2s ease, transform 0.15s ease;
+        }
+
+        .login-trigger-btn:hover {
+            background: var(--primary-hover);
+            transform: translateY(-1px);
+        }
+
+        main {
+            max-width: 1020px;
+            width: 92%;
+            margin: 2.2rem auto;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 1.35rem;
+            padding: 2.4rem;
+            box-sizing: border-box;
+            box-shadow: var(--shadow);
+        }
+
+        h1, h2, h3 {
+            color: var(--text-color);
+            letter-spacing: -0.02em;
+        }
+
+        h1 {
+            text-align: center;
+            margin-top: 0;
+            font-size: 1.95rem;
+        }
+
+        .hero-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            margin: 0.5rem auto 1.8rem auto;
+            max-width: 640px;
+            line-height: 1.55;
+        }
+
+        /* Navigation par onglets */
+        .portal-tabs {
+            display: flex;
+            gap: 0.6rem;
+            justify-content: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            border-bottom: 1px solid var(--line-color);
+            padding-bottom: 1.1rem;
+        }
+
+        .tab-btn {
+            background: var(--soft-bg);
+            border: 1px solid var(--line-color);
+            padding: 0.65rem 1.25rem;
+            border-radius: 0.7rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .tab-btn:hover {
+            color: var(--text-color);
+            border-color: var(--primary);
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            box-shadow: 0 6px 16px rgba(219, 39, 119, 0.25);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active-tab {
+            display: block;
+            animation: fadeIn 0.28s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Barre d'étapes du diagnostic */
+        .stepper-pills {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .step-pill {
+            background: var(--soft-bg);
+            border: 1px solid var(--line-color);
+            border-radius: 0.65rem;
+            padding: 0.65rem 0.5rem;
+            text-align: center;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .step-pill.current {
+            background: var(--primary-soft);
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .step-pill.done {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* Modal d'authentification */
+        .auth-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 12, 18, 0.65);
+            backdrop-filter: blur(6px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1200;
+        }
+
+        .auth-overlay.show {
+            display: flex;
+        }
+
+        .auth-box {
+            background: var(--card-bg);
+            padding: 2.2rem;
+            border-radius: 1.15rem;
+            width: 90%;
+            max-width: 410px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            text-align: center;
+            position: relative;
+        }
+
+        .close-auth {
+            position: absolute;
+            top: 12px;
+            right: 16px;
+            background: none;
+            border: none;
+            font-size: 1.3rem;
+            cursor: pointer;
+            color: var(--text-muted);
+        }
+
+        .auth-form {
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+            margin-top: 1.4rem;
+            text-align: left;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+            margin-bottom: 0.85rem;
+        }
+
+        .input-group label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        select, input[type="text"], input[type="email"], input[type="password"], textarea, input[type="number"], input[type="date"] {
+            width: 100%;
+            padding: 0.8rem 0.9rem;
+            border-radius: 0.65rem;
+            border: 1px solid var(--line-color);
+            background: var(--soft-bg);
+            color: var(--text-color);
+            font-size: 0.94rem;
+            box-sizing: border-box;
+            font-family: inherit;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        select:focus, input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(219, 39, 119, 0.16);
+            background: var(--card-bg);
+        }
+
+        button.btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.88rem 1.4rem;
+            font-size: 0.96rem;
+            border-radius: 0.65rem;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            width: 100%;
+        }
+
+        button.btn:hover {
+            background: var(--primary-hover);
+            transform: translateY(-1px);
+        }
+
+        button.btn-secondary {
+            background: var(--soft-bg);
+            color: var(--text-color);
+            border: 1px solid var(--line-color);
+        }
+
+        button.btn-secondary:hover {
+            border-color: var(--primary);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Wizard & Roadmap */
+        .wizard-step {
+            display: none;
+            background: var(--soft-bg);
+            border: 1px solid var(--line-color);
+            border-radius: 1rem;
+            padding: 1.5rem;
+        }
+
+        .wizard-step.active-step {
+            display: block;
+            animation: fadeIn 0.25s ease-out;
+        }
+
+        .wizard-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1.6rem;
+            gap: 1rem;
+        }
+
+        .progress-bar-container {
+            width: 100%;
+            height: 11px;
+            background: var(--soft-bg);
+            border-radius: 999px;
+            overflow: hidden;
+            margin: 1rem 0 1.8rem 0;
+            border: 1px solid var(--line-color);
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #db2777, #f43f5e);
+            transition: width 0.35s ease;
+        }
+
+        .roadmap-card {
+            background: var(--soft-bg);
+            border: 1px solid var(--line-color);
+            border-left: 5px solid var(--primary);
+            border-radius: 0.85rem;
+            padding: 1.35rem 1.5rem;
+            margin-bottom: 1.1rem;
+            transition: transform 0.18s ease, opacity 0.2s ease;
+        }
+
+        .roadmap-card:hover {
+            transform: translateX(3px);
+        }
+
+        .roadmap-card.completed {
+            border-left-color: var(--accent);
+            opacity: 0.72;
+        }
+
+        .roadmap-card input[type="checkbox"] {
+            width: 1.25rem;
+            height: 1.25rem;
+            cursor: pointer;
+            accent-color: var(--primary);
+            margin-top: 2px;
+        }
+
+        .step-content {
+            margin-top: 0.75rem;
+            line-height: 1.55;
+            padding-left: 2.15rem;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 0.35rem;
+            font-size: 0.92rem;
+            color: var(--text-muted);
+        }
+
+        /* Répertoire */
+        .search-bar-container {
+            margin-bottom: 1.2rem;
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 1.4rem;
+        }
+
+        .filter-btn {
+            background: var(--soft-bg);
+            border: 1px solid var(--line-color);
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .resource-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.2rem;
+            margin-top: 1.2rem;
+        }
+
+        .resource-card {
+            background: var(--soft-bg);
+            border: 1px solid var(--line-color);
+            border-radius: 0.9rem;
+            padding: 1.25rem;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .resource-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--primary);
+        }
+
+        .resource-card h4 {
+            margin-top: 0;
+            color: var(--primary);
+            margin-bottom: 0.65rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1rem;
+        }
+
+        .fav-btn {
+            background: none;
+            border: none;
+            font-size: 1.3rem;
+            cursor: pointer;
+            color: #a8a29e;
+            transition: transform 0.15s ease, color 0.2s ease;
+        }
+
+        .fav-btn:hover {
+            transform: scale(1.15);
+        }
+
+        .fav-btn.is-fav {
+            color: #f59e0b;
+        }
+
+        .resource-card ul {
+            padding-left: 1.15rem;
+            margin: 0.4rem 0;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        .resource-card li {
+            margin-bottom: 0.45rem;
+        }
+
+        .resource-card a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .resource-card a:hover {
+            text-decoration: underline;
+        }
+
+        /* Outils & Vie Quotidienne */
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.4rem;
+            margin-top: 1.4rem;
+        }
+
+        .tool-card {
+            background: var(--soft-bg);
+            border: 1px solid var(--line-color);
+            border-radius: 1rem;
+            padding: 1.5rem;
+        }
+
+        .tool-card h3 {
+            margin-top: 0;
+            color: var(--primary);
+            font-size: 1.12rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .budget-breakdown {
+            margin-top: 0.85rem;
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            display: flex;
+            flex-direction: column;
+            gap: 0.35rem;
+        }
+
+        .budget-row {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .faq-container {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+            max-height: 330px;
+            overflow-y: auto;
+            padding-right: 4px;
+        }
+
+        .faq-item {
+            background: var(--card-bg);
+            border: 1px solid var(--line-color);
+            border-radius: 0.65rem;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            background: none;
+            border: none;
+            width: 100%;
+            padding: 0.85rem 0.95rem;
+            text-align: left;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.88rem;
+            color: var(--text-color);
+        }
+
+        .faq-answer {
+            padding: 0 0.95rem 0.9rem 0.95rem;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            display: none;
+            line-height: 1.55;
+        }
+
+        .faq-item.active .faq-answer {
+            display: block;
+        }
+
+        .lexique-item {
+            background: var(--card-bg);
+            border-left: 4px solid var(--primary);
+            padding: 0.75rem 0.9rem;
+            border-radius: 0.45rem;
+            margin-bottom: 0.75rem;
+            font-size: 0.88rem;
+            border-top: 1px solid var(--line-color);
+            border-right: 1px solid var(--line-color);
+            border-bottom: 1px solid var(--line-color);
+        }
+
+        .lexique-item strong {
+            color: var(--primary);
+            display: block;
+            margin-bottom: 0.2rem;
+        }
+
+        .alert-badge {
+            margin-top: 0.85rem;
+            padding: 0.8rem 0.9rem;
+            border-radius: 0.65rem;
+            background: var(--primary-soft);
+            border: 1px solid var(--border-color);
+            font-size: 0.86rem;
+            line-height: 1.45;
+        }
+
+        /* To-Do List */
+        .todo-section {
+            margin-top: 2.5rem;
+            background: var(--soft-bg);
+            border: 1px solid var(--line-color);
+            border-radius: 1rem;
+            padding: 1.5rem;
+        }
+
+        .todo-form {
+            display: flex;
+            gap: 0.75rem;
+            margin-bottom: 1.1rem;
+            flex-wrap: wrap;
+        }
+
+        .todo-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.7rem;
+        }
+
+        .todo-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--card-bg);
+            padding: 0.75rem 1rem;
+            border-radius: 0.6rem;
+            border: 1px solid var(--line-color);
+            gap: 0.6rem;
+        }
+
+        .todo-item.completed span {
+            text-decoration: line-through;
+            opacity: 0.55;
+        }
+
+        .todo-delete {
+            background: #ffe4e6;
+            color: #e11d48;
+            border: none;
+            padding: 0.4rem 0.75rem;
+            border-radius: 0.45rem;
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .emergency-box {
+            background: #fff1f2;
+            border: 1px solid #fecdd3;
+            border-radius: 0.9rem;
+            padding: 1.4rem;
+            margin-top: 2.2rem;
+            color: #2d2625;
+        }
+
+        body.dark-mode .emergency-box {
+            background: #2b141a;
+            border-color: #5c2230;
+            color: #f5f5f4;
+        }
+
+        .emergency-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 0.9rem;
+            margin-top: 0.9rem;
+        }
+
+        .emergency-card {
+            background: var(--card-bg);
+            padding: 0.85rem;
+            border-radius: 0.65rem;
+            border: 1px solid var(--line-color);
+            text-align: center;
+        }
+
+        .emergency-card strong {
+            display: block;
+            font-size: 1.1rem;
+            color: #e11d48;
+        }
+
+        /* Assistant local enrichi */
+        .chat-toggle-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            font-size: 1.65rem;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(219, 39, 119, 0.38);
+            z-index: 1001;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s ease;
+        }
+
+        .chat-toggle-btn:hover {
+            transform: scale(1.07);
+        }
+
+        .chat-window {
+            position: fixed;
+            bottom: 90px;
+            right: 20px;
+            width: 380px;
+            max-width: calc(100vw - 36px);
+            height: 510px;
+            max-height: calc(100vh - 115px);
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 1.05rem;
+            box-shadow: var(--shadow);
+            display: none;
+            flex-direction: column;
+            z-index: 1002;
+            overflow: hidden;
+            animation: slideUp 0.24s ease-out;
+        }
+
+        .chat-window.open {
+            display: flex;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .chat-header {
+            background: var(--primary);
+            color: white;
+            padding: 0.9rem 1rem;
+            font-weight: 700;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .close-chat {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.35rem;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 0.95rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            background: var(--soft-bg);
+        }
+
+        .message-wrap {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+            max-width: 86%;
+        }
+
+        .message-wrap.user {
+            align-self: flex-end;
+            align-items: flex-end;
+        }
+
+        .message-wrap.ai {
+            align-self: flex-start;
+            align-items: flex-start;
+        }
+
+        .message {
+            padding: 0.72rem 0.95rem;
+            border-radius: 0.85rem;
+            font-size: 0.87rem;
+            line-height: 1.48;
+            white-space: pre-wrap;
+        }
+
+        .message.user {
+            background: var(--primary);
+            color: white;
+            border-bottom-right-radius: 0.2rem;
+        }
+
+        .message.ai {
+            background: var(--card-bg);
+            color: var(--text-color);
+            border: 1px solid var(--line-color);
+            border-bottom-left-radius: 0.2rem;
+        }
+
+        .copy-msg-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 0.73rem;
+            cursor: pointer;
+            padding: 0.1rem 0.35rem;
+            border-radius: 0.35rem;
+        }
+
+        .copy-msg-btn:hover {
+            color: var(--primary);
+            background: var(--primary-soft);
+        }
+
+        .chat-suggestions {
+            padding: 0.55rem 0.8rem;
+            background: var(--card-bg);
+            border-top: 1px solid var(--line-color);
+            display: flex;
+            gap: 0.4rem;
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+
+        .suggestion-chip {
+            background: var(--primary-soft);
+            color: var(--primary);
+            border: 1px solid var(--border-color);
+            padding: 0.32rem 0.68rem;
+            border-radius: 1rem;
+            font-size: 0.74rem;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.18s ease;
+        }
+
+        .suggestion-chip:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .chat-input-area {
+            padding: 0.75rem;
+            background: var(--card-bg);
+            border-top: 1px solid var(--line-color);
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .chat-input-area input {
+            flex: 1;
+            padding: 0.6rem 0.75rem;
+            border-radius: 0.55rem;
+            border: 1px solid var(--line-color);
+            background: var(--soft-bg);
+            color: var(--text-color);
+            font-size: 0.88rem;
+        }
+
+        .chat-input-area button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.6rem 0.95rem;
+            border-radius: 0.55rem;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        /* Toast discret */
+        .toast-banner {
+            position: fixed;
+            bottom: 22px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: var(--card-bg);
+            color: var(--text-color);
+            border: 1px solid var(--primary);
+            padding: 0.7rem 1.2rem;
+            border-radius: 999px;
+            font-size: 0.86rem;
+            font-weight: 600;
+            box-shadow: var(--shadow);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.22s ease, transform 0.22s ease;
+            z-index: 1500;
+        }
+
+        .toast-banner.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        @media (max-width: 640px) {
+            header { padding: 0.95rem 1.1rem; }
+            main { width: 95%; padding: 1.3rem; margin: 1.2rem auto; }
+            h1 { font-size: 1.5rem; }
+            .stepper-pills { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="toast-banner" class="toast-banner" role="status" aria-live="polite"></div>
+
+    <!-- MODAL AUTHENTIFICATION -->
+    <div id="auth-modal" class="auth-overlay">
+        <div class="auth-box">
+            <button class="close-auth" onclick="toggleAuthModal(false)">×</button>
+            <h2>🌸 Espace Personnel</h2>
+            <p style="font-size: 0.88rem; color: var(--text-muted);">Connecte-toi ou crée ton compte pour synchroniser ta To-Do List et tes favoris.</p>
+            <form id="auth-form" class="auth-form" onsubmit="handleAuth(event)">
+                <div class="input-group">
+                    <label for="auth-email">Adresse Email</label>
+                    <input type="email" id="auth-email" required placeholder="ton.email@domaine.com">
+                </div>
+                <div class="input-group">
+                    <label for="auth-pass">Mot de passe</label>
+                    <input type="password" id="auth-pass" required placeholder="••••••••" minlength="4">
+                </div>
+                <button type="submit" class="btn">Se connecter / S'inscrire</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ASSISTANT LOCAL ENRICHI -->
+    <button class="chat-toggle-btn" onclick="toggleChat()" title="Guide Rapide">💬</button>
+    <div class="chat-window" id="chat-window">
+        <div class="chat-header">
+            <span>🌸 Guide Rapide (100% Local)</span>
+            <button class="close-chat" onclick="toggleChat()">×</button>
+        </div>
+        <div class="chat-messages" id="chat-messages">
+            <div class="message-wrap ai">
+                <div class="message ai">Bonjour ! Je réponds instantanément sans connexion externe sur les démarches étudiantes Algérie-France : Campus France, TCF, Visa, AVI/Garant, Logement/Visale, CAF, 803h travail, ANEF, CVEC, Santé, Banque, Budget et Urgences.</div>
+            </div>
+        </div>
+        <div class="chat-suggestions">
+            <span class="suggestion-chip" onclick="sendPresetQuery('803h travail')">803h travail</span>
+            <span class="suggestion-chip" onclick="sendPresetQuery('CAF APL')">CAF & APL</span>
+            <span class="suggestion-chip" onclick="sendPresetQuery('Campus France TCF')">Campus France & TCF</span>
+            <span class="suggestion-chip" onclick="sendPresetQuery('Visa TLScontact AVI')">Visa & Finances</span>
+            <span class="suggestion-chip" onclick="sendPresetQuery('Logement Visale CROUS')">Logement & Visale</span>
+            <span class="suggestion-chip" onclick="sendPresetQuery('ANEF renouvellement')">ANEF</span>
+            <span class="suggestion-chip" onclick="sendPresetQuery('CVEC inscription')">CVEC</span>
+            <span class="suggestion-chip" onclick="sendPresetQuery('Santé Ameli SantéPsy')">Santé</span>
+            <span class="suggestion-chip" onclick="sendPresetQuery('Banque téléphone')">Banque & Tél</span>
+            <span class="suggestion-chip" onclick="sendPresetQuery('Urgences')">Urgences</span>
+        </div>
+        <div class="chat-input-area">
+            <input type="text" id="chat-input" placeholder="Pose ta question ou tape un mot-clé..." onkeypress="handleChatKey(event)">
+            <button onclick="sendChatMessage()">OK</button>
+        </div>
+    </div>
+
+    <header>
+        <div class="logo">🌸 Guide Étudiant Algérie-France</div>
+        <div class="user-panel">
+            <span id="user-display">Mode Visiteur libre</span>
+            <button id="theme-toggle-btn" class="theme-btn" onclick="toggleTheme()">🌙 Sombre</button>
+            <button id="auth-action-btn" class="login-trigger-btn" onclick="toggleAuthModal(true)">Se connecter</button>
+        </div>
+    </header>
+
+    <main>
+        <div class="portal-tabs">
+            <button class="tab-btn active" onclick="switchTab('tab-diagnostic', this)">🚀 Diagnostic & Roadmap</button>
+            <button class="tab-btn" onclick="switchTab('tab-repertoire', this)">📚 Répertoire & Favoris</button>
+            <button class="tab-btn" onclick="switchTab('tab-vie-quotidienne', this)">☕ Vie Quotidienne & Outils</button>
+        </div>
+
+        <!-- ONGLET 1 : DIAGNOSTIC & ROADMAP -->
+        <div id="tab-diagnostic" class="tab-content active-tab">
+            <div id="diagnostic-container">
+                <h1>Assistant de Diagnostic Personnalisé</h1>
+                <p class="hero-subtitle">Réponds à 4 questions rapides pour obtenir une feuille de route claire, suivie étape par étape et exportable dans ta To-Do List.</p>
+
+                <div class="stepper-pills" id="stepper-pills">
+                    <div class="step-pill current" onclick="jumpToWizardStep(1)">1. Procédure</div>
+                    <div class="step-pill" onclick="jumpToWizardStep(2)">2. Logement</div>
+                    <div class="step-pill" onclick="jumpToWizardStep(3)">3. Finances</div>
+                    <div class="step-pill" onclick="jumpToWizardStep(4)">4. Objectifs</div>
+                </div>
+
+                <div class="wizard-step active-step" id="step-w1">
+                    <div class="input-group">
+                        <label for="q1">1. Où en es-tu dans la procédure ?</label>
+                        <select id="q1" onchange="checkOther('q1')">
+                            <option value="tcf_prep">Préparation du TCF / Institut Français d'Algérie</option>
+                            <option value="campus_dossier">Campus France : Soumission du dossier d'études</option>
+                            <option value="campus_entretien">Campus France : Entretien pédagogique</option>
+                            <option value="visa_tls">Visa : Acceptation reçue, attente ou RDV TLScontact</option>
+                            <option value="france_inst">En France : Arrivé(e), démarches initiales (ANEF, CPAM, CAF)</option>
+                            <option value="autre">Autre (précisez)</option>
+                        </select>
+                        <input type="text" id="q1_other" class="hidden" placeholder="Précisez..." style="margin-top:0.5rem;">
+                    </div>
+                    <div class="wizard-buttons">
+                        <div></div>
+                        <button class="btn" onclick="nextWizardStep(1)">Suivant →</button>
+                    </div>
+                </div>
+
+                <div class="wizard-step" id="step-w2">
+                    <div class="input-group">
+                        <label for="q2">2. Quelle est ta situation de logement ?</label>
+                        <select id="q2" onchange="checkOther('q2')">
+                            <option value="crous">Logement CROUS validé</option>
+                            <option value="prive">Recherche dans le privé (besoin de Visale)</option>
+                            <option value="proches">Hébergement provisoire chez des proches</option>
+                            <option value="sans">Aucune solution pour le moment</option>
+                            <option value="autre">Autre (précisez)</option>
+                        </select>
+                        <input type="text" id="q2_other" class="hidden" placeholder="Précisez..." style="margin-top:0.5rem;">
+                    </div>
+                    <div class="wizard-buttons">
+                        <button class="btn btn-secondary" onclick="prevWizardStep(2)">← Précédent</button>
+                        <button class="btn" onclick="nextWizardStep(2)">Suivant →</button>
+                    </div>
+                </div>
+
+                <div class="wizard-step" id="step-w3">
+                    <div class="input-group">
+                        <label for="q3">3. Comment assures-tu ta prise en charge financière ?</label>
+                        <select id="q3" onchange="checkOther('q3')">
+                            <option value="AVI">Compte bloqué en banque (Attestation AVI / virement irrévocable)</option>
+                            <option value="garant_fr">Garant résident en France</option>
+                            <option value="bourse">Boursier(ère)</option>
+                            <option value="autre">Autre (précisez)</option>
+                        </select>
+                        <input type="text" id="q3_other" class="hidden" placeholder="Précisez..." style="margin-top:0.5rem;">
+                    </div>
+                    <div class="wizard-buttons">
+                        <button class="btn btn-secondary" onclick="prevWizardStep(3)">← Précédent</button>
+                        <button class="btn" onclick="nextWizardStep(3)">Suivant →</button>
+                    </div>
+                </div>
+
+                <div class="wizard-step" id="step-w4">
+                    <div class="input-group">
+                        <label for="q4">4. Cherches-tu des informations sur l'emploi ou les aides ?</label>
+                        <select id="q4" onchange="checkOther('q4')">
+                            <option value="oui_job">Oui, recherche de jobs étudiants et CV aux normes françaises</option>
+                            <option value="non_cours">Non, uniquement démarches administratives et cours</option>
+                            <option value="autre">Autre (précisez)</option>
+                        </select>
+                        <input type="text" id="q4_other" class="hidden" placeholder="Précisez..." style="margin-top:0.5rem;">
+                    </div>
+                    <div class="wizard-buttons">
+                        <button class="btn btn-secondary" onclick="prevWizardStep(4)">← Précédent</button>
+                        <button class="btn" onclick="generateRoadmap()">Générer ma feuille de route 🚀</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ROADMAP GÉNÉRÉE -->
+            <div id="roadmap-container" class="hidden">
+                <h1>Ta Feuille de Route & Ressources</h1>
+                <p class="hero-subtitle">Coche chaque étape au fur et à mesure ou transfère-la dans ta To-Do List.</p>
+
+                <div id="stats-text" style="text-align: center; font-weight: 700; margin-top: 0.8rem; color: var(--primary);">Progression globale : 0%</div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" id="progress-bar"></div>
+                </div>
+
+                <div id="steps-list"></div>
+
+                <div class="action-footer-btns" style="display: flex; gap: 0.85rem; margin-top: 1.8rem; flex-wrap: wrap;">
+                    <button class="btn btn-secondary" style="flex: 1; min-width: 180px;" onclick="resetDiagnostic()">Modifier mes réponses</button>
+                    <button class="btn btn-secondary" style="flex: 1; min-width: 180px;" onclick="importRoadmapToTodo()">📥 Ajouter étapes à ma To-Do</button>
+                    <button class="btn" style="flex: 1; min-width: 180px;" onclick="window.print()">🖨️ Imprimer mon dossier (PDF)</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ONGLET 2 : RÉPERTOIRE & FAVORIS -->
+        <div id="tab-repertoire" class="tab-content">
+            <h2>📚 Répertoire Interactif des Ressources</h2>
+            <p class="hero-subtitle">Filtre par catégorie, recherche par mot-clé et épingle tes liens essentiels en favoris.</p>
+
+            <div class="search-bar-container">
+                <input type="text" id="search-input" placeholder="🔍 Rechercher une ressource (ex : CAF, Visale, Crous, ANEF)..." oninput="filterResources()">
+            </div>
+
+            <div class="filter-buttons">
+                <button class="filter-btn active" onclick="filterCategory('all', this)">Tous</button>
+                <button class="filter-btn" onclick="filterCategory('fav', this)">⭐ Mes Favoris</button>
+                <button class="filter-btn" onclick="filterCategory('banque', this)">Banques & Premiers Pas</button>
+                <button class="filter-btn" onclick="filterCategory('admin', this)">Démarches & Visa</button>
+                <button class="filter-btn" onclick="filterCategory('logement', this)">Logement</button>
+                <button class="filter-btn" onclick="filterCategory('culture', this)">Culture & Études</button>
+            </div>
+
+            <div class="resource-grid" id="resources-grid">
+                <div class="resource-card" data-category="banque" data-id="card-1" data-keywords="banque telephone lebara anef premier pas">
+                    <h4>🧳 Premiers Pas & Banques <button class="fav-btn" onclick="toggleFav('card-1')">★</button></h4>
+                    <ul>
+                        <li><strong>Téléphonie :</strong> Offres et parrainages (Lebara, etc.)</li>
+                        <li><a href="https://www.google.com/search?q=meilleures+banques+etudiants+france" target="_blank">Comparatif des banques étudiantes</a></li>
+                        <li><a href="https://administration-etrangers-en-france.interieur.gouv.fr/" target="_blank">Plateforme ANEF (Visa & Séjour)</a></li>
+                    </ul>
+                </div>
+
+                <div class="resource-card" data-category="admin" data-id="card-2" data-keywords="campus france tcf institut francais cvec visa tlscontact">
+                    <h4>📋 Démarches & Inscription <button class="fav-btn" onclick="toggleFav('card-2')">★</button></h4>
+                    <ul>
+                        <li><a href="https://www.algerie.campusfrance.org/" target="_blank">Campus France Algérie</a></li>
+                        <li><a href="https://www.if-algerie.com/" target="_blank">Institut Français (Tests TCF)</a></li>
+                        <li><a href="https://cvec.etudiant.gouv.fr/" target="_blank">Attestation CVEC</a></li>
+                        <li><a href="https://france-visas.gouv.fr/" target="_blank">France-Visas (Formulaire officiel)</a></li>
+                        <li><a href="https://alger.tlscontact.com/" target="_blank">Centre TLScontact Algérie</a></li>
+                    </ul>
+                </div>
+
+                <div class="resource-card" data-category="logement" data-id="card-3" data-keywords="logement crous visale action logement residence privee">
+                    <h4>🏠 Logement & Résidences <button class="fav-btn" onclick="toggleFav('card-3')">★</button></h4>
+                    <ul>
+                        <li><a href="https://www.google.com/search?q=trouverunlogement.lescrous.fr" target="_blank">Logement Crous (DSE)</a></li>
+                        <li><a href="https://www.visale.fr/" target="_blank">Garant Visale (Action Logement)</a></li>
+                        <li><strong>Résidences privées :</strong> Fac Habitat, Arpej, Studefi, Espacil, Les Estudines, Nexity Studea, Cardinal Campus, Kley, Campsea, Studelites, Les Belles Années.</li>
+                    </ul>
+                </div>
+
+                <div class="resource-card" data-category="culture" data-id="card-4" data-keywords="culture sport bibliotheque cv lettre motivation">
+                    <h4>🎟️ Culture, Sport & Études <button class="fav-btn" onclick="toggleFav('card-4')">★</button></h4>
+                    <ul>
+                        <li><a href="https://pass.culture.fr/" target="_blank">Pass Culture</a></li>
+                        <li><a href="https://www.google.com/search?q=SUAPS+sport+universitaire+france" target="_blank">Sport Universitaire (SUAPS)</a></li>
+                        <li><a href="https://www.bpi.fr/" target="_blank">Bibliothèques (BPI, BSG, BU)</a></li>
+                        <li><a href="https://www.welcomethejungle.com/fr/articles/modele-cv-etudiant" target="_blank">Modèles de CV & Lettre de motivation</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- ONGLET 3 : VIE QUOTIDIENNE & OUTILS -->
+        <div id="tab-vie-quotidienne" class="tab-content">
+            <h2>☕ Vie Quotidienne, Post-Arrivée & Outils</h2>
+            <p class="hero-subtitle">Simule ton budget mensuel, vérifie les repères clés et anticipe tes échéances administratives.</p>
+
+            <div class="tools-grid">
+                <!-- 1. Simulateur de Budget -->
+                <div class="tool-card">
+                    <h3>💰 Simulateur de Budget Mensuel</h3>
+                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">Ajuste tes postes pour voir ton estimation et leur part du budget.</p>
+                    <div class="input-group">
+                        <label>Loyer HC (€) :</label>
+                        <input type="number" id="b-loyer" value="450" oninput="calculateFullBudget()">
+                    </div>
+                    <div class="input-group">
+                        <label>Charges locatives & Électricité/Gaz (€) :</label>
+                        <input type="number" id="b-charges" value="60" oninput="calculateFullBudget()">
+                    </div>
+                    <div class="input-group">
+                        <label>Transport (Pass Navigo Étudiant) (€) :</label>
+                        <input type="number" id="b-transport" value="38" oninput="calculateFullBudget()">
+                    </div>
+                    <div class="input-group">
+                        <label>Alimentation & Courses (€) :</label>
+                        <input type="number" id="b-food" value="200" oninput="calculateFullBudget()">
+                    </div>
+                    <div class="input-group">
+                        <label>Assurance habitation & Mutuelle santé (€) :</label>
+                        <input type="number" id="b-assur" value="25" oninput="calculateFullBudget()">
+                    </div>
+                    <div style="background: var(--primary-soft); padding: 1rem; border-radius: 0.7rem; border: 1px solid var(--border-color); text-align: center; margin-top: 1rem;">
+                        <strong>Total mensuel estimé : <span id="b-total" style="color: var(--primary); font-size: 1.25rem;">773 €</span></strong>
+                    </div>
+                    <div class="budget-breakdown" id="b-breakdown"></div>
+                </div>
+
+                <!-- 2. Solidarité, Emploi & Rappel ANEF -->
+                <div class="tool-card">
+                    <h3>🤝 Solidarité, Emploi & Échéances</h3>
+                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.9rem;">Repères essentiels et calcul de rappel de renouvellement.</p>
+                    <ul style="font-size: 0.88rem; color: var(--text-muted); padding-left: 1.15rem; line-height: 1.6; margin-top: 0;">
+                        <li><strong>Travail étudiant :</strong> limite de <strong>803 heures par an</strong> (50 % de la durée légale) pour les étudiants algériens.</li>
+                        <li><strong>Aide alimentaire :</strong> épiceries solidaires étudiantes (Cop1, Linkee, Restos du Cœur).</li>
+                        <li><strong>Santé psychologique :</strong> dispositif <a href="https://santepsy.etudiant.gouv.fr/" target="_blank" style="color: var(--primary);">SantéPsy Étudiant</a>.</li>
+                    </ul>
+
+                    <div class="input-group" style="margin-top: 1rem;">
+                        <label for="expiry-date">Date d'expiration de ton titre / visa (rappel 3 mois avant) :</label>
+                        <input type="date" id="expiry-date" onchange="updateExpiryReminder()">
+                    </div>
+                    <div id="expiry-reminder" class="alert-badge">
+                        Sélectionne une date d'expiration pour voir la date idéale de dépôt sur l'ANEF (3 mois avant).
+                    </div>
+                </div>
+
+                <!-- 3. Lexique Administratif -->
+                <div class="tool-card">
+                    <h3>📖 Lexique Administratif Français</h3>
+                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.9rem;">Les termes demandés dans les dossiers en France.</p>
+                    <div class="lexique-item">
+                        <strong>Quittance de loyer</strong>
+                        Justificatif mensuel du propriétaire attestant du paiement du loyer et des charges.
+                    </div>
+                    <div class="lexique-item">
+                        <strong>Attestation sur l'honneur</strong>
+                        Déclaration écrite signée certifiant une situation (ex. hébergement chez un proche).
+                    </div>
+                    <div class="lexique-item">
+                        <strong>Justificatif de domicile</strong>
+                        Facture récente d'énergie/eau ou quittance de loyer de moins de 3 mois.
+                    </div>
+                </div>
+
+                <!-- 4. FAQ -->
+                <div class="tool-card">
+                    <h3>❓ FAQ & Questions Fréquentes</h3>
+                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.9rem;">Clique sur une question pour afficher la réponse.</p>
+                    <div class="faq-container">
+                        <div class="faq-item">
+                            <button class="faq-question" onclick="toggleFaq(this)">Qu'est-ce que la CVEC ? <span>▼</span></button>
+                            <div class="faq-answer">Contribution de Vie Étudiante et de Campus à régler ou faire exonérer avant l'inscription universitaire.</div>
+                        </div>
+                        <div class="faq-item">
+                            <button class="faq-question" onclick="toggleFaq(this)">Quand faire sa demande d'APL CAF ? <span>▼</span></button>
+                            <div class="faq-answer">Dès l'emménagement effectif, en ligne sur caf.fr avec bail ou attestation de logement, RIB et pièces demandées.</div>
+                        </div>
+                        <div class="faq-item">
+                            <button class="faq-question" onclick="toggleFaq(this)">Quand renouveler son titre sur l'ANEF ? <span>▼</span></button>
+                            <div class="faq-answer">Environ <strong>3 mois avant</strong> l'expiration de ton titre ou VLS-TS actuel pour éviter tout retard.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TO-DO LIST PERSONNELLE -->
+        <div class="todo-section">
+            <h2>📝 Mon Carnet Personnel (To-Do List & Révisions)</h2>
+            <p style="font-size: 0.9rem; color: var(--text-muted);">Connecte-toi pour enregistrer tes tâches et les garder d'une visite à l'autre.</p>
+            <form class="todo-form" onsubmit="addTodo(event)">
+                <input type="text" id="todo-input" placeholder="Ajouter une tâche (ex : Déposer mon dossier CAF)..." required style="flex: 1; min-width: 220px;">
+                <button type="submit" class="btn" style="width: auto; min-width: 130px;">Ajouter</button>
+            </form>
+            <ul id="todo-list" class="todo-list"></ul>
+        </div>
+
+        <!-- CONTACT FORMSPREE -->
+        <div class="tool-card" style="margin-top: 2rem;">
+            <h3>✉️ Contact & Support Direct</h3>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">Une question spécifique ou un retour sur le site ? Écris-nous.</p>
+            <form action="https://formspree.io/f/maeqlnre" method="POST" onsubmit="handleContactForm(event)">
+                <div class="input-group">
+                    <label for="contact-name">Ton Email :</label>
+                    <input type="email" name="email" id="contact-name" required placeholder="Ex: amine@domaine.com">
+                </div>
+                <div class="input-group">
+                    <label for="contact-msg">Ton Message :</label>
+                    <textarea name="message" id="contact-msg" rows="3" required placeholder="Ex: J'ai une question concernant mon dossier..."></textarea>
+                </div>
+                <button type="submit" class="btn" style="padding: 0.75rem;">Envoyer le message</button>
+            </form>
+        </div>
+
+        <!-- URGENCES -->
+        <div class="emergency-box">
+            <h2 style="color: #e11d48; margin-bottom: 0.4rem; font-size: 1.15rem;">🚨 Numéros d'Urgence en France</h2>
+            <div class="emergency-grid">
+                <div class="emergency-card"><strong>112</strong><span>Urgence UE</span></div>
+                <div class="emergency-card"><strong>15</strong><span>SAMU</span></div>
+                <div class="emergency-card"><strong>17</strong><span>Police</span></div>
+                <div class="emergency-card"><strong>18</strong><span>Pompiers</span></div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        let toastTimer = null;
+        function showToast(message) {
+            const toast = document.getElementById('toast-banner');
+            toast.textContent = message;
+            toast.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2600);
+        }
+
+        function toggleTheme() {
+            const isDark = document.body.classList.toggle('dark-mode');
+            localStorage.setItem('guide_theme', isDark ? 'dark' : 'light');
+            updateThemeButton();
+        }
+
+        function updateThemeButton() {
+            const btn = document.getElementById('theme-toggle-btn');
+            const isDark = document.body.classList.contains('dark-mode');
+            btn.textContent = isDark ? '☀️ Clair' : '🌙 Sombre';
+        }
+
+        function switchTab(tabId, btn) {
+            document.querySelectorAll('.tab-content').forEach(tc => tc.classList.remove('active-tab'));
+            document.querySelectorAll('.tab-btn').forEach(tb => tb.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active-tab');
+            if (btn) btn.classList.add('active');
+        }
+
+        // --- ASSISTANT LOCAL ENRICHI ---
+        const localKnowledge = [
+            {
+                keywords: ["caf", "apl", "aide logement", "loyer", "allocation", "rib", "quittance"],
+                answer: "• Demande d'APL (CAF) : fais la demande en ligne dès ton emménagement effectif.\n• Pièces fréquentes : bail ou attestation de logement, RIB français, pièce d'identité/titre de séjour, justificatifs de ressources.\n• Conseil : garde chaque quittance de loyer et signale tout déménagement rapidement."
+            },
+            {
+                keywords: ["803", "travail", "job", "heures", "emploi", "mi-temps", "salarie", "salarié", "contrat"],
+                answer: "• Règle étudiant algérien : limite de 803 heures par an (50 % de la durée légale annuelle), selon les conditions de ton titre/autorisation.\n• Candidatures : CV clair d'une page en français, lettre de motivation ciblée, candidatures en commerce, restauration, logistique ou jobs étudiants.\n• Astuce : garde ton planning compatible avec tes cours et examens."
+            },
+            {
+                keywords: ["anef", "titre", "sejour", "séjour", "renouvellement", "carte", "prefecture", "préfecture"],
+                answer: "• Renouvellement ANEF : dépose ta demande en ligne environ 3 mois avant l'expiration de ton titre ou VLS-TS.\n• Pièces clés : passeport, titre actuel, justificatif de domicile récent, attestation de scolarité/inscription, justificatifs de ressources et d'assiduité.\n• Conseil : télécharge et conserve chaque attestation de dépôt."
+            },
+            {
+                keywords: ["campus france", "etudes en france", "entretien", "pedagogique", "panier", "formation", "master", "licence"],
+                answer: "• Campus France Algérie : complète ton profil, tes vœux et tes motivations dans les délais.\n• Entretien pédagogique : prépare un discours clair reliant ton parcours, tes choix de formation et ton projet professionnel.\n• Conseil : vérifie la qualité des scans et les éventuelles exigences de traduction."
+            },
+            {
+                keywords: ["tcf", "institut francais", "institut français", "francais", "français", "langue", "test"],
+                answer: "• TCF : inscris-toi à l'avance auprès de l'Institut Français d'Algérie pour sécuriser une place.\n• Préparation : entraîne-toi à la compréhension orale/écrite et à la gestion du temps, puis conserve ton attestation de résultats."
+            },
+            {
+                keywords: ["visa", "tlscontact", "france-visas", "passeport", "consulat", "rdv"],
+                answer: "• Visa : remplis le formulaire sur France-Visas puis prends rendez-vous via TLScontact selon les consignes en vigueur.\n• Dossier : assure-toi que les informations saisies correspondent bien à ton admission, ton logement et tes justificatifs financiers."
+            },
+            {
+                keywords: ["avi", "garant", "financier", "ressources", "compte bloque", "compte bloqué", "bourse", "prise en charge"],
+                answer: "• Prise en charge financière : attestation de virement irrévocable / compte bloqué (AVI), garant ou bourse selon ta situation.\n• Conseil : vérifie les seuils mensuels requis et prévois une marge pour les premiers frais d'installation."
+            },
+            {
+                keywords: ["logement", "visale", "crous", "garant", "bail", "residence", "résidence", "colocation", "studio"],
+                answer: "• Logement : demande un logement CROUS, consulte les résidences étudiantes ou la colocation.\n• Garantie Visale : demande la caution gratuite Visale (Action Logement) pour un logement privé éligible.\n• Avant signature : vérifie loyer, charges, dépôt de garantie et souscris une assurance habitation."
+            },
+            {
+                keywords: ["cvec", "inscription", "universite", "université", "fac", "etudiant", "étudiant"],
+                answer: "• CVEC : à régler ou faire exonérer (ex. boursiers) avant l'inscription administrative à l'université.\n• Télécharge l'attestation CVEC : elle est demandée lors de l'inscription."
+            },
+            {
+                keywords: ["sante", "santé", "ameli", "securite sociale", "sécurité sociale", "medecin", "médecin", "mutuelle", "psy", "santepsy"],
+                answer: "• Santé : crée ton espace Ameli une fois installé en France pour suivre tes remboursements.\n• Accompagnement : consulte un médecin généraliste si besoin, étudie une complémentaire santé (mutuelle) et utilise SantéPsy Étudiant pour un soutien psychologique."
+            },
+            {
+                keywords: ["banque", "telephone", "téléphone", "forfait", "sim", "carte bancaire", "mobile"],
+                answer: "• Banque & Téléphone : ouvre un compte adapté aux étudiants et choisis un forfait mobile lisible.\n• Astuce : garde ton RIB à portée de main pour la CAF, un employeur ou tes remboursements."
+            },
+            {
+                keywords: ["budget", "cout", "coût", "argent", "depenses", "dépenses", "navigo", "transport", "courses"],
+                answer: "• Budget mensuel : additionne loyer, charges/énergie, transport étudiant, courses, assurances et téléphone.\n• Outil : utilise le simulateur dans l'onglet « Vie Quotidienne & Outils »."
+            },
+            {
+                keywords: ["urgence", "urgences", "112", "15", "17", "18", "police", "samu", "pompiers", "danger"],
+                answer: "• Numéros d'urgence en France :\n- 112 : Urgence européenne\n- 15 : SAMU\n- 17 : Police\n- 18 : Pompiers"
+            }
+        ];
+
+        function normalizeText(text) {
+            return text
+                .toLowerCase()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "");
+        }
+
+        function getLocalReply(rawText) {
+            const normalizedQuery = normalizeText(rawText);
+            const queryWords = normalizedQuery.split(/[^a-z0-9]+/).filter(Boolean);
+
+            let bestEntry = null;
+            let bestScore = 0;
+
+            for (const entry of localKnowledge) {
+                let score = 0;
+                for (const kw of entry.keywords) {
+                    const normKw = normalizeText(kw);
+                    if (normalizedQuery.includes(normKw)) {
+                        score += normKw.length >= 4 ? 3 : 2;
+                    } else if (queryWords.some(w => w.length >= 3 && normKw.includes(w))) {
+                        score += 1;
+                    }
+                }
+                if (score > bestScore) {
+                    bestScore = score;
+                    bestEntry = entry;
+                }
+            }
+
+            if (bestEntry && bestScore > 0) {
+                return bestEntry.answer;
+            }
+
+            return "Je n'ai pas trouvé de réponse précise pour cette formulation en mode local.\n\nEssaie avec des mots-clés comme : CAF, 803h, ANEF, Campus France, TCF, Visa, AVI, Logement, Visale, CVEC, Santé, Banque, Budget ou Urgences.";
+        }
+
+        function toggleChat() {
+            document.getElementById('chat-window').classList.toggle('open');
+        }
+
+        function copyText(text) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(() => showToast("Réponse copiée !"));
+            }
+        }
+
+        function appendMessage(sender, text) {
+            const chatMessages = document.getElementById('chat-messages');
+            const wrap = document.createElement('div');
+            wrap.className = `message-wrap ${sender}`;
+
+            const msgDiv = document.createElement('div');
+            msgDiv.className = `message ${sender}`;
+            msgDiv.innerText = text;
+            wrap.appendChild(msgDiv);
+
+            if (sender === 'ai') {
+                const copyBtn = document.createElement('button');
+                copyBtn.className = 'copy-msg-btn';
+                copyBtn.textContent = '📋 Copier';
+                copyBtn.onclick = () => copyText(text);
+                wrap.appendChild(copyBtn);
+            }
+
+            chatMessages.appendChild(wrap);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function handleChatKey(e) {
+            if (e.key === 'Enter') {
+                sendChatMessage();
+            }
+        }
+
+        function sendPresetQuery(queryText) {
+            document.getElementById('chat-input').value = queryText;
+            sendChatMessage();
+        }
+
+        function sendChatMessage() {
+            const inputField = document.getElementById('chat-input');
+            const userText = inputField.value.trim();
+            if (!userText) return;
+
+            appendMessage('user', userText);
+            inputField.value = '';
+            appendMessage('ai', getLocalReply(userText));
+        }
+
+        // --- AUTHENTIFICATION ---
+        document.addEventListener("DOMContentLoaded", () => {
+            if (localStorage.getItem('guide_theme') === 'dark') {
+                document.body.classList.add('dark-mode');
+            }
+            updateThemeButton();
+
+            const currentUser = localStorage.getItem('v3_current_user');
+            if (currentUser) {
+                updateUserUI(currentUser);
+            }
+            loadTodos();
+            loadFavorites();
+            calculateFullBudget();
+        });
+
+        function toggleAuthModal(show) {
+            const modal = document.getElementById('auth-modal');
+            show ? modal.classList.add('show') : modal.classList.remove('show');
+        }
+
+        function handleAuth(e) {
+            e.preventDefault();
+            const email = document.getElementById('auth-email').value.trim();
+            const password = document.getElementById('auth-pass').value.trim();
+            if (!email || !password) return;
+
+            const savedPassKey = `pass_${email}`;
+            const existingPass = localStorage.getItem(savedPassKey);
+
+            if (existingPass) {
+                if (existingPass === password) {
+                    localStorage.setItem('v3_current_user', email);
+                    updateUserUI(email);
+                    toggleAuthModal(false);
+                    loadTodos();
+                    loadFavorites();
+                    showToast(`Bon retour, ${email}`);
+                } else {
+                    alert("❌ Mot de passe incorrect pour cet email.");
+                }
+            } else {
+                localStorage.setItem(savedPassKey, password);
+                localStorage.setItem('v3_current_user', email);
+                updateUserUI(email);
+                toggleAuthModal(false);
+                loadTodos();
+                loadFavorites();
+                showToast(`Compte connecté : ${email}`);
+            }
+        }
+
+        function updateUserUI(userEmail) {
+            document.getElementById('user-display').innerText = `👤 ${userEmail}`;
+            const btn = document.getElementById('auth-action-btn');
+            btn.innerText = "Déconnexion";
+            btn.onclick = logout;
+        }
+
+        function logout() {
+            localStorage.removeItem('v3_current_user');
+            location.reload();
+        }
+
+        function getUserKey(key) {
+            const user = localStorage.getItem('v3_current_user');
+            return user ? `${user}_${key}` : `guest_${key}`;
+        }
+
+        // --- WIZARD & ROADMAP ---
+        function updateStepperPills(activeStep) {
+            const pills = document.querySelectorAll('.step-pill');
+            pills.forEach((pill, idx) => {
+                const stepNum = idx + 1;
+                pill.classList.remove('current', 'done');
+                if (stepNum < activeStep) pill.classList.add('done');
+                if (stepNum === activeStep) pill.classList.add('current');
+            });
+        }
+
+        function jumpToWizardStep(targetStep) {
+            document.querySelectorAll('.wizard-step').forEach(s => s.classList.remove('active-step'));
+            document.getElementById(`step-w${targetStep}`).classList.add('active-step');
+            updateStepperPills(targetStep);
+        }
+
+        function nextWizardStep(current) {
+            jumpToWizardStep(current + 1);
+        }
+
+        function prevWizardStep(current) {
+            jumpToWizardStep(current - 1);
+        }
+
+        function checkOther(selectId) {
+            const select = document.getElementById(selectId);
+            const otherInput = document.getElementById(selectId + '_other');
+            if (select.value === 'autre') {
+                otherInput.classList.remove('hidden');
+                otherInput.required = true;
+            } else {
+                otherInput.classList.add('hidden');
+                otherInput.required = false;
+            }
+        }
+
+        let generatedSteps = [];
+
+        function generateRoadmap() {
+            const q2 = document.getElementById('q2').value;
+            const q4 = document.getElementById('q4').value;
+
+            generatedSteps = [
+                { title: "Étape 1 : Passage du TCF & Inscription Institut Français", desc: "Inscription obligatoire aux sessions de TCF en Algérie pour justifier du niveau de langue.", checklist: ["S'inscrire sur le site de l'Institut Français", "Obtenir l'attestation de résultats"] },
+                { title: "Étape 2 : Dossier « Études en France »", desc: "Saisie des vœux et du parcours académique sur Campus France Algérie.", checklist: ["Numériser les diplômes", "Payer les frais de dossier"] },
+                { title: "Étape 3 : Entretien Pédagogique", desc: "Entretien individuel de motivation devant un conseiller à l'Espace Campus France.", checklist: ["Préparer sa présentation orale"] },
+                { title: "Étape 4 : Procédure de Visa (TLScontact)", desc: "Saisie sur France-Visas et prise de RDV au centre TLScontact.", checklist: ["Formulaire France-Visas", "Justificatifs financiers"] }
+            ];
+
+            if (q2 === 'prive' || q2 === 'sans') {
+                generatedSteps.push({ title: "Étape 5 : Garantie Visale & Logement", desc: "Obtention de la caution gratuite Action Logement pour sécuriser ton bail.", checklist: ["Créer un compte Visale.fr"] });
+            } else {
+                generatedSteps.push({ title: "Étape 5 : Validation CROUS & Assurance", desc: "Validation de la chambre et souscription de l'assurance habitation.", checklist: ["Payer la redevance du premier mois"] });
+            }
+
+            generatedSteps.push({ title: "Étape 6 : Arrivée en France & Démarches", desc: "Validation du visa ANEF, demande d'APL CAF et sécurité sociale Ameli.", checklist: ["Valider le visa en ligne", "Faire la demande CAF"] });
+
+            if (q4 === 'oui_job') {
+                generatedSteps.push({ title: "Étape 7 : Emploi Étudiant & CV (limite 803h)", desc: "Préparer un CV adapté au marché français et organiser tes candidatures dans la limite de 803h/an.", checklist: ["Mettre à jour le CV", "Lister les offres et contacts"] });
+            }
+
+            renderSteps();
+            document.getElementById('diagnostic-container').classList.add('hidden');
+            document.getElementById('roadmap-container').classList.remove('hidden');
+        }
+
+        function renderSteps() {
+            const stepsList = document.getElementById('steps-list');
+            stepsList.innerHTML = '';
+            const savedProgress = JSON.parse(localStorage.getItem(getUserKey('roadmap_progress')) || '{}');
+
+            generatedSteps.forEach((step, index) => {
+                const isChecked = savedProgress[index] || false;
+                const card = document.createElement('div');
+                card.className = `roadmap-card ${isChecked ? 'completed' : ''}`;
+                card.innerHTML = `
+                    <div style="display: flex; align-items: flex-start; gap: 0.9rem;">
+                        <input type="checkbox" id="step-${index}" ${isChecked ? 'checked' : ''} onchange="toggleStep(${index})">
+                        <div><strong style="font-size: 1.03rem; color: var(--primary);">${step.title}</strong></div>
+                    </div>
+                    <div class="step-content">
+                        <p style="margin: 0.25rem 0;">${step.desc}</p>
+                        ${step.checklist ? step.checklist.map(item => `<div class="checklist-item">☑ ${item}</div>`).join('') : ''}
+                    </div>
+                `;
+                stepsList.appendChild(card);
+            });
+            updateProgress();
+        }
+
+        function toggleStep(index) {
+            const checkbox = document.getElementById(`step-${index}`);
+            const savedProgress = JSON.parse(localStorage.getItem(getUserKey('roadmap_progress')) || '{}');
+            savedProgress[index] = checkbox.checked;
+            localStorage.setItem(getUserKey('roadmap_progress'), JSON.stringify(savedProgress));
+            renderSteps();
+        }
+
+        function updateProgress() {
+            const savedProgress = JSON.parse(localStorage.getItem(getUserKey('roadmap_progress')) || '{}');
+            let checkedCount = 0;
+            generatedSteps.forEach((_, index) => { if (savedProgress[index]) checkedCount++; });
+            const total = generatedSteps.length;
+            const percentage = total > 0 ? Math.round((checkedCount / total) * 100) : 0;
+            document.getElementById('stats-text').innerText = `Progression globale : ${percentage}% (${checkedCount} sur ${total} étapes complétées)`;
+            document.getElementById('progress-bar').style.width = `${percentage}%`;
+        }
+
+        function importRoadmapToTodo() {
+            const currentUser = localStorage.getItem('v3_current_user');
+            if (!currentUser) {
+                showToast("Connecte-toi pour enregistrer tes étapes dans ta To-Do List");
+                toggleAuthModal(true);
+                return;
+            }
+            const todos = JSON.parse(localStorage.getItem(getUserKey('todos')) || '[]');
+            let added = 0;
+            generatedSteps.forEach(step => {
+                if (!todos.some(t => t.text === step.title)) {
+                    todos.push({ text: step.title, completed: false });
+                    added++;
+                }
+            });
+            localStorage.setItem(getUserKey('todos'), JSON.stringify(todos));
+            loadTodos();
+            showToast(added > 0 ? `${added} étape(s) ajoutée(s) à ta To-Do List` : "Toutes ces étapes sont déjà dans ta To-Do List");
+        }
+
+        // --- RÉPERTOIRE & FAVORIS ---
+        function filterResources() {
+            const searchTerm = document.getElementById('search-input').value.toLowerCase();
+            const cards = document.querySelectorAll('.resource-card');
+            cards.forEach(card => {
+                const keywords = card.getAttribute('data-keywords') || '';
+                const text = card.innerText.toLowerCase();
+                if (text.includes(searchTerm) || keywords.includes(searchTerm)) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        function toggleFav(cardId) {
+            const currentUser = localStorage.getItem('v3_current_user');
+            if (!currentUser) {
+                showToast("Connecte-toi pour gérer tes favoris");
+                toggleAuthModal(true);
+                return;
+            }
+
+            const card = document.querySelector(`[data-id="${cardId}"]`);
+            const favBtn = card.querySelector('.fav-btn');
+            favBtn.classList.toggle('is-fav');
+
+            let favorites = JSON.parse(localStorage.getItem(getUserKey('favorites')) || '[]');
+            if (favBtn.classList.contains('is-fav')) {
+                if (!favorites.includes(cardId)) favorites.push(cardId);
+                showToast("Ajouté aux favoris");
+            } else {
+                favorites = favorites.filter(id => id !== cardId);
+                showToast("Retiré des favoris");
+            }
+            localStorage.setItem(getUserKey('favorites'), JSON.stringify(favorites));
+        }
+
+        function filterCategory(category, btn) {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.getElementById('search-input').value = '';
+
+            const cards = document.querySelectorAll('.resource-card');
+            cards.forEach(card => {
+                const isFav = card.querySelector('.fav-btn').classList.contains('is-fav');
+                if (category === 'all') {
+                    card.classList.remove('hidden');
+                } else if (category === 'fav') {
+                    isFav ? card.classList.remove('hidden') : card.classList.add('hidden');
+                } else {
+                    card.getAttribute('data-category') === category ? card.classList.remove('hidden') : card.classList.add('hidden');
+                }
+            });
+        }
+
+        function loadFavorites() {
+            const favorites = JSON.parse(localStorage.getItem(getUserKey('favorites')) || '[]');
+            document.querySelectorAll('.resource-card').forEach(card => {
+                const cardId = card.getAttribute('data-id');
+                const favBtn = card.querySelector('.fav-btn');
+                if (favorites.includes(cardId)) {
+                    favBtn.classList.add('is-fav');
+                } else {
+                    favBtn.classList.remove('is-fav');
+                }
+            });
+        }
+
+        // --- OUTILS : BUDGET, RAPPEL ANEF, FAQ, CONTACT, TO-DO ---
+        function calculateFullBudget() {
+            const items = [
+                { label: "Loyer HC", val: parseFloat(document.getElementById('b-loyer').value) || 0 },
+                { label: "Charges & Énergie", val: parseFloat(document.getElementById('b-charges').value) || 0 },
+                { label: "Transport", val: parseFloat(document.getElementById('b-transport').value) || 0 },
+                { label: "Alimentation", val: parseFloat(document.getElementById('b-food').value) || 0 },
+                { label: "Assurances", val: parseFloat(document.getElementById('b-assur').value) || 0 }
+            ];
+            const total = items.reduce((acc, item) => acc + item.val, 0);
+            document.getElementById('b-total').innerText = `${total} €`;
+
+            const breakdownEl = document.getElementById('b-breakdown');
+            breakdownEl.innerHTML = items.map(item => {
+                const pct = total > 0 ? Math.round((item.val / total) * 100) : 0;
+                return `<div class="budget-row"><span>${item.label}</span><span><strong>${item.val} €</strong> (${pct}%)</span></div>`;
+            }).join('');
+        }
+
+        function updateExpiryReminder() {
+            const val = document.getElementById('expiry-date').value;
+            const reminderEl = document.getElementById('expiry-reminder');
+            if (!val) {
+                reminderEl.textContent = "Sélectionne une date d'expiration pour voir la date idéale de dépôt sur l'ANEF (3 mois avant).";
+                return;
+            }
+            const expDate = new Date(val + 'T00:00:00');
+            if (Number.isNaN(expDate.getTime())) return;
+
+            const targetDate = new Date(expDate);
+            targetDate.setMonth(targetDate.getMonth() - 3);
+            const formatted = targetDate.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+            reminderEl.innerHTML = `🗓️ Dépôt conseillé sur l'ANEF : <strong>à partir du ${formatted}</strong> (environ 3 mois avant l'expiration).`;
+        }
+
+        function toggleFaq(btn) {
+            const item = btn.parentElement;
+            item.classList.toggle('active');
+        }
+
+        async function handleContactForm(e) {
+            e.preventDefault();
+            const form = e.target;
+            const data = new FormData(form);
+            try {
+                const response = await fetch(form.action, {
+                    method: 'POST',
+                    body: data,
+                    headers: { 'Accept': 'application/json' }
+                });
+                if (response.ok) {
+                    showToast("Message envoyé avec succès");
+                    form.reset();
+                } else {
+                    alert("⚠️ Une erreur est survenue lors de l'envoi. Réessaie plus tard.");
+                }
+            } catch (error) {
+                alert("❌ Erreur réseau. Vérifie ta connexion.");
+            }
+        }
+
+        function loadTodos() {
+            const list = document.getElementById('todo-list');
+            list.innerHTML = '';
+            const currentUser = localStorage.getItem('v3_current_user');
+
+            if (!currentUser) {
+                list.innerHTML = '<p style="text-align:center; color: var(--text-muted); font-size: 0.86rem;">🔒 Connecte-toi pour afficher et gérer ta To-Do List personnelle.</p>';
+                return;
+            }
+
+            const todos = JSON.parse(localStorage.getItem(getUserKey('todos')) || '[]');
+            if (todos.length === 0) {
+                list.innerHTML = '<p style="text-align:center; color: var(--text-muted); font-size: 0.86rem;">Aucune tâche personnelle pour le moment.</p>';
+                return;
+            }
+
+            todos.forEach((todo, index) => {
+                const li = document.createElement('li');
+                li.className = `todo-item ${todo.completed ? 'completed' : ''}`;
+                li.innerHTML = `
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <input type="checkbox" ${todo.completed ? 'checked' : ''} onclick="toggleTodo(${index})" style="accent-color: var(--primary); width: 1.1rem; height: 1.1rem;">
+                        <span>${todo.text}</span>
+                    </div>
+                    <button class="todo-delete" onclick="deleteTodo(${index})">Supprimer</button>
+                `;
+                list.appendChild(li);
+            });
+        }
+
+        function addTodo(e) {
+            e.preventDefault();
+            const currentUser = localStorage.getItem('v3_current_user');
+            if (!currentUser) {
+                showToast("Connecte-toi pour ajouter une tâche");
+                toggleAuthModal(true);
+                return;
+            }
+
+            const input = document.getElementById('todo-input');
+            const text = input.value.trim();
+            if (!text) return;
+
+            const todos = JSON.parse(localStorage.getItem(getUserKey('todos')) || '[]');
+            todos.push({ text, completed: false });
+            localStorage.setItem(getUserKey('todos'), JSON.stringify(todos));
+            input.value = '';
+            loadTodos();
+            showToast("Tâche ajoutée");
+        }
+
+        function toggleTodo(index) {
+            const todos = JSON.parse(localStorage.getItem(getUserKey('todos')) || '[]');
+            todos[index].completed = !todos[index].completed;
+            localStorage.setItem(getUserKey('todos'), JSON.stringify(todos));
+            loadTodos();
+        }
+
+        function deleteTodo(index) {
+            const todos = JSON.parse(localStorage.getItem(getUserKey('todos')) || '[]');
+            todos.splice(index, 1);
+            localStorage.setItem(getUserKey('todos'), JSON.stringify(todos));
+            loadTodos();
+            showToast("Tâche supprimée");
+        }
+
+        function resetDiagnostic() {
+            document.getElementById('roadmap-container').classList.add('hidden');
+            document.getElementById('diagnostic-container').classList.remove('hidden');
+            jumpToWizardStep(1);
+        }
+    </script>
+</body>
+</html>
