@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Guide Étudiant Algérie-France — v3.3</title>
+    <title>Guide Étudiant Algérie-France — v3.4</title>
     <link rel="icon" type="image/png" href="favicon.png">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
@@ -92,7 +92,7 @@
 
         .logo {
             font-weight: 800;
-            font-size: 1.08rem;
+            font-size: 1.06rem;
             color: var(--primary);
             letter-spacing: -0.02em;
             white-space: nowrap;
@@ -104,21 +104,32 @@
         .header-right {
             display: flex;
             align-items: center;
-            gap: 0.65rem;
+            gap: 0.6rem;
             position: relative;
         }
 
+        .save-pill {
+            font-size: 0.74rem;
+            font-weight: 700;
+            padding: 0.25rem 0.6rem;
+            border-radius: 999px;
+            background: var(--primary-soft);
+            color: var(--primary);
+            border: 1px solid var(--border-color);
+            white-space: nowrap;
+        }
+
         .user-badge {
-            font-size: 0.84rem;
+            font-size: 0.83rem;
             font-weight: 600;
             color: var(--text-muted);
-            max-width: 180px;
+            max-width: 165px;
             overflow: hidden;
             text-overflow: ellipsis;
             white-space: nowrap;
         }
 
-        /* Petit menu burger */
+        /* Menu burger compact */
         .burger-btn {
             width: 38px;
             height: 38px;
@@ -158,7 +169,7 @@
             position: absolute;
             top: calc(100% + 8px);
             right: 0;
-            width: 255px;
+            width: 260px;
             background: var(--card-bg);
             border: 1px solid var(--border-color);
             border-radius: 0.9rem;
@@ -187,9 +198,9 @@
             border: none;
             width: 100%;
             text-align: left;
-            padding: 0.56rem 0.7rem;
+            padding: 0.55rem 0.7rem;
             border-radius: 0.55rem;
-            font-size: 0.86rem;
+            font-size: 0.85rem;
             font-weight: 600;
             color: var(--text-color);
             cursor: pointer;
@@ -211,7 +222,7 @@
         }
 
         main {
-            max-width: 1020px;
+            max-width: 1040px;
             width: 92%;
             margin: 2rem auto;
             background: var(--card-bg);
@@ -237,11 +248,10 @@
             text-align: center;
             color: var(--text-muted);
             margin: 0.5rem auto 1.4rem auto;
-            max-width: 650px;
+            max-width: 680px;
             line-height: 1.55;
         }
 
-        /* Profils types pré-remplis */
         .presets-row {
             display: flex;
             gap: 0.5rem;
@@ -271,7 +281,6 @@
             color: var(--primary);
         }
 
-        /* Onglets */
         .portal-tabs {
             display: flex;
             gap: 0.55rem;
@@ -285,10 +294,10 @@
         .tab-btn {
             background: var(--soft-bg);
             border: 1px solid var(--line-color);
-            padding: 0.62rem 1.15rem;
+            padding: 0.62rem 1.1rem;
             border-radius: 0.7rem;
             font-weight: 600;
-            font-size: 0.88rem;
+            font-size: 0.87rem;
             color: var(--text-muted);
             cursor: pointer;
             display: inline-flex;
@@ -340,7 +349,6 @@
         .step-pill.current { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
         .step-pill.done { border-color: var(--accent); color: var(--accent); }
 
-        /* Modales (Auth & FAQ) */
         .modal-overlay {
             position: fixed;
             inset: 0;
@@ -370,7 +378,7 @@
             animation: fadeIn 0.2s ease-out;
         }
 
-        .modal-box.wide-modal { max-width: 640px; }
+        .modal-box.wide-modal { max-width: 660px; }
 
         .close-modal-btn {
             position: absolute;
@@ -413,12 +421,12 @@
 
         select, input[type="text"], input[type="email"], input[type="password"], textarea, input[type="number"], input[type="date"], input[type="range"] {
             width: 100%;
-            padding: 0.75rem 0.88rem;
+            padding: 0.74rem 0.86rem;
             border-radius: 0.65rem;
             border: 1px solid var(--line-color);
             background: var(--soft-bg);
             color: var(--text-color);
-            font-size: 0.92rem;
+            font-size: 0.91rem;
             box-sizing: border-box;
             font-family: inherit;
         }
@@ -441,8 +449,8 @@
             background: var(--primary);
             color: white;
             border: none;
-            padding: 0.82rem 1.3rem;
-            font-size: 0.94rem;
+            padding: 0.8rem 1.25rem;
+            font-size: 0.93rem;
             border-radius: 0.65rem;
             cursor: pointer;
             font-weight: 600;
@@ -466,6 +474,12 @@
         }
 
         button.btn-secondary:hover { border-color: var(--primary); }
+
+        button.btn-sm {
+            padding: 0.45rem 0.75rem;
+            font-size: 0.8rem;
+            width: auto;
+        }
 
         .hidden { display: none !important; }
 
@@ -568,9 +582,9 @@
         .filter-btn {
             background: var(--soft-bg);
             border: 1px solid var(--line-color);
-            padding: 0.48rem 0.95rem;
+            padding: 0.48rem 0.92rem;
             border-radius: 2rem;
-            font-size: 0.83rem;
+            font-size: 0.82rem;
             font-weight: 600;
             color: var(--text-muted);
             cursor: pointer;
@@ -585,7 +599,7 @@
 
         .resource-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
             gap: 1.15rem;
         }
 
@@ -758,22 +772,33 @@
 
         .faq-item.active .faq-answer { display: block; }
 
-        .lexique-item {
+        .lexique-item, .template-card, .deal-card {
             background: var(--card-bg);
             border-left: 4px solid var(--primary);
-            padding: 0.7rem 0.85rem;
-            border-radius: 0.45rem;
-            margin-bottom: 0.65rem;
+            padding: 0.75rem 0.9rem;
+            border-radius: 0.5rem;
+            margin-bottom: 0.7rem;
             font-size: 0.86rem;
             border-top: 1px solid var(--line-color);
             border-right: 1px solid var(--line-color);
             border-bottom: 1px solid var(--line-color);
         }
 
-        .lexique-item strong {
+        .lexique-item strong, .deal-card strong {
             color: var(--primary);
             display: block;
-            margin-bottom: 0.18rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .template-text {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            background: var(--soft-bg);
+            padding: 0.55rem 0.7rem;
+            border-radius: 0.45rem;
+            border: 1px dashed var(--line-color);
+            margin: 0.35rem 0 0.5rem;
+            line-height: 1.45;
         }
 
         .alert-badge {
@@ -784,6 +809,44 @@
             border: 1px solid var(--border-color);
             font-size: 0.84rem;
             line-height: 1.45;
+        }
+
+        .map-embed-wrap {
+            margin-top: 0.8rem;
+            border-radius: 0.75rem;
+            overflow: hidden;
+            border: 1px solid var(--line-color);
+            background: var(--card-bg);
+        }
+
+        .map-embed-wrap iframe {
+            width: 100%;
+            height: 230px;
+            border: 0;
+            display: block;
+        }
+
+        .quick-places-row {
+            display: flex;
+            gap: 0.4rem;
+            flex-wrap: wrap;
+            margin-top: 0.5rem;
+        }
+
+        .place-chip {
+            background: var(--card-bg);
+            border: 1px solid var(--line-color);
+            color: var(--text-color);
+            padding: 0.32rem 0.6rem;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .place-chip:hover {
+            border-color: var(--primary);
+            color: var(--primary);
         }
 
         .todo-section {
@@ -806,6 +869,7 @@
             gap: 0.4rem;
             flex-wrap: wrap;
             margin-bottom: 0.9rem;
+            align-items: center;
         }
 
         .todo-list {
@@ -891,7 +955,6 @@
             color: #e11d48;
         }
 
-        /* Bouton retour haut de page discret */
         .float-nav-btn {
             position: fixed;
             bottom: 20px;
@@ -911,12 +974,8 @@
             justify-content: center;
         }
 
-        .float-nav-btn:hover {
-            border-color: var(--primary);
-            color: var(--primary);
-        }
+        .float-nav-btn:hover { border-color: var(--primary); color: var(--primary); }
 
-        /* Assistant local enrichi */
         .chat-toggle-btn {
             position: fixed;
             bottom: 20px;
@@ -1119,9 +1178,8 @@
             transform: translateX(-50%) translateY(0);
         }
 
-        @media (max-width: 640px) {
-            header { padding: 0.85rem 1rem; }
-            .user-badge { display: none; }
+        @media (max-width: 720px) {
+            .save-pill, .user-badge { display: none; }
             main { width: 95%; padding: 1.25rem; margin: 1.1rem auto; }
             h1 { font-size: 1.48rem; }
             .stepper-pills { grid-template-columns: repeat(2, 1fr); }
@@ -1159,7 +1217,7 @@
             <button class="close-modal-btn" onclick="toggleFaqModal(false)">×</button>
             <h2><span class="dyn-icon">❓</span> Foire Aux Questions (FAQ)</h2>
             <p style="font-size: 0.86rem; color: var(--text-muted); margin-bottom: 0.8rem;">Recherche rapide parmi les questions fréquentes.</p>
-            <input type="text" id="faq-search-input" placeholder="🔍 Filtrer une question (ex : CVEC, CAF, ANEF, 803h)..." oninput="filterFaqItems()">
+            <input type="text" id="faq-search-input" placeholder="🔍 Filtrer une question (ex : CVEC, CAF, ANEF, 803h, santé)..." oninput="filterFaqItems()">
             <div class="faq-container" id="faq-modal-list">
                 <div class="faq-item" data-faq="cvec inscription universite boursier">
                     <button class="faq-question" onclick="toggleFaq(this)">Qu'est-ce que la CVEC ? <span>▼</span></button>
@@ -1177,9 +1235,13 @@
                     <button class="faq-question" onclick="toggleFaq(this)">Quelle est la règle des 803 heures pour un étudiant algérien ? <span>▼</span></button>
                     <div class="faq-answer">Un étudiant algérien peut travailler dans la limite de <strong>803 heures par an</strong> (50 % de la durée légale annuelle), selon les conditions de son titre/autorisation.</div>
                 </div>
-                <div class="faq-item" data-faq="visale garant action logement prive">
-                    <button class="faq-question" onclick="toggleFaq(this)">À quoi sert la garantie Visale ? <span>▼</span></button>
-                    <div class="faq-answer">C'est une caution locative gratuite proposée par Action Logement pour faciliter l'accès à un logement privé éligible.</div>
+                <div class="faq-item" data-faq="sante ameli medecin mutuelle psy santepsy">
+                    <button class="faq-question" onclick="toggleFaq(this)">Comment s'orienter côté santé et soutien psy ? <span>▼</span></button>
+                    <div class="faq-answer">Crée ton espace Ameli dès ton installation, consulte un médecin généraliste en cas de besoin, étudie une mutuelle si nécessaire et mobilise le dispositif SantéPsy Étudiant.</div>
+                </div>
+                <div class="faq-item" data-faq="colocation bail etat des lieux assurance habitation">
+                    <button class="faq-question" onclick="toggleFaq(this)">Que vérifier avant de signer un bail ou une colocation ? <span>▼</span></button>
+                    <div class="faq-answer">Vérifie le montant exact du loyer et des charges, le dépôt de garantie, l'état des lieux d'entrée, l'assurance habitation obligatoire et les règles du bail partagé.</div>
                 </div>
             </div>
         </div>
@@ -1204,7 +1266,7 @@
         </div>
         <div class="chat-messages" id="chat-messages">
             <div class="message-wrap ai">
-                <div class="message ai">Bonjour ! Je réponds instantanément sans connexion externe sur les démarches étudiantes Algérie-France : Campus France, TCF, Visa, AVI/Garant, Logement/Visale, CAF, 803h travail, ANEF, CVEC, Santé, Banque, Budget et Urgences.</div>
+                <div class="message ai">Bonjour ! Je réponds instantanément sans connexion externe sur les démarches étudiantes Algérie-France : Campus France, TCF, Visa, AVI/Garant, Logement/Visale, CAF, 803h travail, ANEF, CVEC, Santé, Banque, Budget, Voyages et Urgences.</div>
             </div>
         </div>
         <div class="chat-suggestions">
@@ -1214,7 +1276,7 @@
             <span class="suggestion-chip" onclick="sendPresetQuery('Visa TLScontact AVI')"><span class="dyn-icon">🛂</span> Visa & AVI</span>
             <span class="suggestion-chip" onclick="sendPresetQuery('Logement Visale CROUS')"><span class="dyn-icon">🔑</span> Logement</span>
             <span class="suggestion-chip" onclick="sendPresetQuery('ANEF renouvellement')"><span class="dyn-icon">📄</span> ANEF</span>
-            <span class="suggestion-chip" onclick="sendPresetQuery('Budget')"><span class="dyn-icon">💰</span> Budget</span>
+            <span class="suggestion-chip" onclick="sendPresetQuery('Voyages tarif réduit')"><span class="dyn-icon">🚆</span> Voyages</span>
             <span class="suggestion-chip" onclick="sendPresetQuery('Urgences')"><span class="dyn-icon">🚨</span> Urgences</span>
         </div>
         <div class="chat-input-area">
@@ -1226,7 +1288,11 @@
     <header>
         <div class="logo"><span class="dyn-icon">🌸</span> Guide Étudiant Algérie-France</div>
         <div class="header-right">
+            <span class="save-pill" title="Sauvegarde automatique dans le navigateur">💾 Auto-sauvegarde</span>
             <span id="user-display" class="user-badge">Visiteur</span>
+            <button class="burger-btn" style="width:auto;padding:0 0.65rem;font-size:0.78rem;font-weight:700;" onclick="copyCurrentPageLink()" title="Copier le lien">
+                <span class="dyn-icon">🔗</span>
+            </button>
             <button id="burger-btn" class="burger-btn" onclick="toggleBurgerMenu(event)" aria-label="Menu rapide" aria-expanded="false">
                 <span class="burger-line"></span>
                 <span class="burger-line"></span>
@@ -1237,6 +1303,7 @@
                 <button class="burger-item" onclick="burgerGoTab('tab-diagnostic')"><span class="dyn-icon">🚀</span> Diagnostic & Roadmap</button>
                 <button class="burger-item" onclick="burgerGoTab('tab-repertoire')"><span class="dyn-icon">📚</span> Répertoire & Favoris</button>
                 <button class="burger-item" onclick="burgerGoTab('tab-vie-quotidienne')"><span class="dyn-icon">☕</span> Vie Quotidienne & Outils</button>
+                <button class="burger-item" onclick="burgerGoTab('tab-voyages-carte')"><span class="dyn-icon">🚆</span> Bons Plans Voyages & Carte</button>
                 <button class="burger-item" onclick="closeBurgerMenu(); toggleFaqModal(true);"><span class="dyn-icon">❓</span> Foire Aux Questions (FAQ)</button>
                 <button class="burger-item" onclick="burgerScrollTo('todo-section')"><span class="dyn-icon">📝</span> Mon Carnet (To-Do)</button>
                 <div class="burger-divider"></div>
@@ -1254,6 +1321,7 @@
             <button class="tab-btn active" data-tab="tab-diagnostic" onclick="switchTab('tab-diagnostic', this)"><span class="dyn-icon">🚀</span> Diagnostic & Roadmap</button>
             <button class="tab-btn" data-tab="tab-repertoire" onclick="switchTab('tab-repertoire', this)"><span class="dyn-icon">📚</span> Répertoire & Favoris</button>
             <button class="tab-btn" data-tab="tab-vie-quotidienne" onclick="switchTab('tab-vie-quotidienne', this)"><span class="dyn-icon">☕</span> Vie Quotidienne & Outils</button>
+            <button class="tab-btn" data-tab="tab-voyages-carte" onclick="switchTab('tab-voyages-carte', this)"><span class="dyn-icon">🚆</span> Voyages & Carte</button>
         </div>
 
         <!-- ONGLET 1 : DIAGNOSTIC & ROADMAP -->
@@ -1430,7 +1498,7 @@
         <!-- ONGLET 3 : VIE QUOTIDIENNE & OUTILS -->
         <div id="tab-vie-quotidienne" class="tab-content">
             <h2><span class="dyn-icon">☕</span> Vie Quotidienne, Post-Arrivée & Outils</h2>
-            <p class="hero-subtitle">Simule ton budget mensuel (avec ou sans APL), tes frais d'installation, ton rythme de travail (803h/an) et ta conversion € / DZD.</p>
+            <p class="hero-subtitle">Budget, suivi des 803h de travail, pièces à préparer, conversion € / DZD, repères logement/santé/transports et messages types.</p>
 
             <div class="tools-grid">
                 <!-- 1. Simulateur de Budget + APL + Installation -->
@@ -1445,7 +1513,7 @@
                         <input type="number" id="b-charges" value="60" oninput="calculateFullBudget()">
                     </div>
                     <div class="input-group">
-                        <label>Transport (Pass Navigo Étudiant) (€) :</label>
+                        <label>Transport (tarif étudiant/jeune, €) :</label>
                         <input type="number" id="b-transport" value="38" oninput="calculateFullBudget()">
                     </div>
                     <div class="input-group">
@@ -1472,10 +1540,10 @@
                     <div class="budget-breakdown" id="b-breakdown"></div>
                 </div>
 
-                <!-- 2. Travail 803h, Salaire estimé & Rappel ANEF -->
+                <!-- 2. Travail 803h (Rythme + Suivi Heures Restantes) & ANEF -->
                 <div class="tool-card">
-                    <h3><span class="dyn-icon">⏱️</span> Travail (803h), Salaire & ANEF</h3>
-                    <p style="font-size: 0.84rem; color: var(--text-muted); margin-bottom: 0.75rem;">Limite annuelle étudiant algérien : <strong>803 heures</strong>.</p>
+                    <h3><span class="dyn-icon">⏱️</span> Travail (803h), Reste & ANEF</h3>
+                    <p style="font-size: 0.84rem; color: var(--text-muted); margin-bottom: 0.75rem;">Plafond annuel étudiant algérien : <strong>803 heures</strong>.</p>
 
                     <div class="input-group">
                         <label for="weekly-hours-slider">Rythme hebdomadaire : <strong id="weekly-hours-label">15 h / semaine</strong></label>
@@ -1485,9 +1553,13 @@
                         <label for="hourly-rate-input">Taux horaire brut estimé (€/h) :</label>
                         <input type="number" id="hourly-rate-input" min="8" max="40" step="0.5" value="12" oninput="updateHoursSimulation()">
                     </div>
+                    <div class="input-group">
+                        <label for="worked-hours-input">Heures déjà effectuées cette année (sur 803h) :</label>
+                        <input type="number" id="worked-hours-input" min="0" max="803" value="0" oninput="updateHoursSimulation()">
+                    </div>
                     <div id="hours-simulation-box" class="alert-badge"></div>
 
-                    <div class="input-group" style="margin-top: 0.95rem;">
+                    <div class="input-group" style="margin-top: 0.9rem;">
                         <label for="expiry-date">Expiration titre / visa (rappel ANEF 3 mois avant) :</label>
                         <input type="date" id="expiry-date" onchange="updateExpiryReminder()">
                     </div>
@@ -1513,12 +1585,12 @@
                     </div>
                 </div>
 
-                <!-- 4. Convertisseur € / DZD & Lexique -->
+                <!-- 4. Convertisseur € / DZD & Repères Vie Quotidienne -->
                 <div class="tool-card">
-                    <h3><span class="dyn-icon">💱</span> Convertisseur € / DZD & Lexique</h3>
+                    <h3><span class="dyn-icon">💱</span> Convertisseur € / DZD & Repères</h3>
                     <div class="input-group">
                         <label for="eur-amount">Montant en Euros (€) :</label>
-                        <input type="number" id="eur-amount" value="773" oninput="updateCurrencyConversion()">
+                        <input type="number" id="eur-amount" value="653" oninput="updateCurrencyConversion()">
                     </div>
                     <div class="input-group">
                         <label for="dzd-rate">Taux manuel (1 € = ? DZD) :</label>
@@ -1526,22 +1598,100 @@
                     </div>
                     <div id="dzd-result-box" class="alert-badge"></div>
 
-                    <div class="lexique-item" style="margin-top: 0.85rem;">
-                        <strong>Quittance de loyer</strong>
-                        Justificatif mensuel du propriétaire attestant du paiement du loyer et des charges.
+                    <div class="lexique-item" style="margin-top: 0.8rem;">
+                        <strong>🚇 Transport & Mobilité</strong>
+                        Renseigne-toi sur les forfaits jeunes/étudiants (ex. forfait réduit transport régional/Île-de-France) dès l'arrivée.
                     </div>
                     <div class="lexique-item">
-                        <strong>Attestation sur l'honneur</strong>
-                        Déclaration écrite signée certifiant une situation (ex. hébergement chez un proche).
+                        <strong>🏡 Logement & Colocation</strong>
+                        Vérifie l'état des lieux, la caution, l'assurance habitation et les règles du bail avant de signer.
+                    </div>
+                    <div class="lexique-item">
+                        <strong>🩺 Santé & Prévention</strong>
+                        Active ton espace Ameli, trouve un médecin traitant et pense à SantéPsy Étudiant en cas de stress.
+                    </div>
+                </div>
+            </div>
+
+            <!-- MODÈLES DE MESSAGES À COPIER -->
+            <div class="tool-card" style="margin-top: 1.35rem;">
+                <h3><span class="dyn-icon">✉️</span> Modèles de Messages Types (à copier en 1 clic)</h3>
+                <div class="tools-grid" style="margin-top: 0.7rem;">
+                    <div class="template-card">
+                        <strong>Demande de quittance de loyer</strong>
+                        <div class="template-text" id="tpl-quittance">Bonjour, pourriez-vous me transmettre ma quittance de loyer pour le mois écoulé afin de mettre à jour mon dossier logement ? Merci d'avance.</div>
+                        <button type="button" class="btn btn-secondary btn-sm" onclick="copyElementText('tpl-quittance')"><span class="dyn-icon">📋</span> Copier ce message</button>
+                    </div>
+                    <div class="template-card">
+                        <strong>Candidature job étudiant</strong>
+                        <div class="template-text" id="tpl-job">Bonjour, étudiant(e) sérieux(se) et disponible selon mes créneaux de cours (dans le cadre du plafond annuel étudiant), je souhaiterais proposer ma candidature pour le poste. Cordialement.</div>
+                        <button type="button" class="btn btn-secondary btn-sm" onclick="copyElementText('tpl-job')"><span class="dyn-icon">📋</span> Copier ce message</button>
+                    </div>
+                    <div class="template-card">
+                        <strong>Suivi dossier administratif</strong>
+                        <div class="template-text" id="tpl-admin">Bonjour, je me permets de prendre des nouvelles de mon dossier [référence / nom complet] afin de savoir si une pièce complémentaire est nécessaire. Merci pour votre retour.</div>
+                        <button type="button" class="btn btn-secondary btn-sm" onclick="copyElementText('tpl-admin')"><span class="dyn-icon">📋</span> Copier ce message</button>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- TO-DO LIST PERSONNELLE AVEC CATÉGORIES & FILTRES -->
+        <!-- ONGLET 4 : BONS PLANS VOYAGES & CARTE GUIDAGE -->
+        <div id="tab-voyages-carte" class="tab-content">
+            <h2><span class="dyn-icon">🚆</span> Bons Plans Voyages Étudiants & Guidage Carte</h2>
+            <p class="hero-subtitle">Profite de pistes de réductions voyages pour étudiants/jeunes et repère facilement une adresse ou un lieu avec la carte.</p>
+
+            <div class="tools-grid">
+                <!-- Bons plans voyages à tarif réduit -->
+                <div class="tool-card">
+                    <h3><span class="dyn-icon">🎟️</span> Bons Plans Voyages Tarif Réduit</h3>
+                    <div class="deal-card">
+                        <strong>🚆 Train (SNCF / Cartes & Tarifs Jeunes)</strong>
+                        Compare les cartes avantage jeunes, les billets anticipés et les offres régionales pour réduire le coût des trajets entre villes.
+                    </div>
+                    <div class="deal-card">
+                        <strong>🚌 Bus longue distance (FlixBus, BlaBlaCar Bus)</strong>
+                        Souvent les options les plus économiques pour les trajets inter-villes ou vers les aéroports lorsqu'on réserve à l'avance.
+                    </div>
+                    <div class="deal-card">
+                        <strong>🚗 Covoiturage (BlaBlaCar)</strong>
+                        Pratique pour les destinations moins desservies en train ou pour partager les frais lors des retours de vacances.
+                    </div>
+                    <div class="deal-card">
+                        <strong>✈️ Vols & Traversées</strong>
+                        Compare les comparateurs de vols, surveille les périodes hors vacances scolaires et anticipe les réservations.
+                    </div>
+                </div>
+
+                <!-- Guidage type Google Maps (sans clé API payante) -->
+                <div class="tool-card">
+                    <h3><span class="dyn-icon">🗺️</span> Guidage & Repérage de Lieux (type Google Maps)</h3>
+                    <p style="font-size: 0.83rem; color: var(--text-muted); margin-bottom: 0.65rem;">Tape une adresse, une gare, une université ou une préfecture pour afficher la carte et ouvrir l'itinéraire Google Maps.</p>
+                    <div class="input-group">
+                        <label for="map-query-input">Destination ou lieu à repérer :</label>
+                        <input type="text" id="map-query-input" value="Université Paris 8, Saint-Denis" placeholder="Ex : Gare du Nord, Préfecture, CROUS...">
+                    </div>
+                    <div class="quick-places-row">
+                        <button type="button" class="place-chip" onclick="setMapLocation('Gare du Nord, Paris')">Gare du Nord</button>
+                        <button type="button" class="place-chip" onclick="setMapLocation('Université Paris 8, Saint-Denis')">Paris 8</button>
+                        <button type="button" class="place-chip" onclick="setMapLocation('Aéroport Paris Charles de Gaulle')">CDG</button>
+                        <button type="button" class="place-chip" onclick="setMapLocation('Neuilly-Plaisance')">Neuilly-Plaisance</button>
+                    </div>
+                    <div style="display:flex;gap:0.5rem;margin-top:0.75rem;flex-wrap:wrap;">
+                        <button type="button" class="btn btn-sm" style="flex:1;" onclick="updateEmbeddedMap()"><span class="dyn-icon">📍</span> Afficher sur la carte</button>
+                        <a id="gmaps-external-link" href="https://www.google.com/maps/search/?api=1&query=Universit%C3%A9%20Paris%208%2C%20Saint-Denis" target="_blank" class="btn btn-secondary btn-sm" style="flex:1;text-decoration:none;"><span class="dyn-icon">🧭</span> Itinéraire Google Maps</a>
+                    </div>
+                    <div class="map-embed-wrap">
+                        <iframe id="gmaps-iframe" src="https://maps.google.com/maps?q=Universit%C3%A9%20Paris%208%2C%20Saint-Denis&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Carte de guidage"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TO-DO LIST PERSONNELLE AVEC CATÉGORIES & MODE RENTRÉE/EXAMENS -->
         <div id="todo-section" class="todo-section">
             <h2><span class="dyn-icon">📝</span> Mon Carnet Personnel (To-Do List & Révisions)</h2>
-            <p style="font-size: 0.88rem; color: var(--text-muted);">Classe tes tâches par catégorie et filtre-les facilement.</p>
+            <p style="font-size: 0.88rem; color: var(--text-muted);">Classe tes tâches par catégorie et filtre par thème ou par période (Rentrée / Examens).</p>
             <form class="todo-form" onsubmit="addTodo(event)">
                 <input type="text" id="todo-input" placeholder="Ajouter une tâche (ex : Déposer mon dossier CAF)..." required style="flex: 2; min-width: 210px;">
                 <select id="todo-category" style="flex: 1; min-width: 130px;">
@@ -1559,6 +1709,7 @@
                 <button type="button" class="filter-btn" onclick="setTodoFilter('Admin', this)">Admin</button>
                 <button type="button" class="filter-btn" onclick="setTodoFilter('Logement', this)">Logement</button>
                 <button type="button" class="filter-btn" onclick="setTodoFilter('Études', this)">Études</button>
+                <button type="button" class="preset-btn" onclick="addStudyPackTodos()"><span class="dyn-icon">🎒</span> + Pack Rentrée & Examens</button>
             </div>
 
             <ul id="todo-list" class="todo-list"></ul>
@@ -1607,6 +1758,25 @@
                 toast.classList.remove('show');
             }, 2500);
         }
+
+        function copyCurrentPageLink() {
+            copyText(window.location.href);
+        }
+
+        function copyElementText(elId) {
+            const el = document.getElementById(elId);
+            if (el) copyText(el.innerText);
+        }
+
+        // --- RACCOURCI CLAVIER ÉCHAP ---
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeBurgerMenu();
+                toggleAuthModal(false);
+                toggleFaqModal(false);
+                document.getElementById('chat-window').classList.remove('open');
+            }
+        });
 
         // --- MENU BURGER & MODALE FAQ ---
         function toggleBurgerMenu(event) {
@@ -1690,6 +1860,21 @@
             if (btn) btn.classList.add('active');
         }
 
+        // --- GUIDAGE TYPE GOOGLE MAPS ---
+        function setMapLocation(placeName) {
+            document.getElementById('map-query-input').value = placeName;
+            updateEmbeddedMap();
+        }
+
+        function updateEmbeddedMap() {
+            const queryVal = document.getElementById('map-query-input').value.trim();
+            if (!queryVal) return;
+            const encoded = encodeURIComponent(queryVal);
+            document.getElementById('gmaps-iframe').src = `https://maps.google.com/maps?q=${encoded}&output=embed`;
+            document.getElementById('gmaps-external-link').href = `https://www.google.com/maps/search/?api=1&query=${encoded}`;
+            showToast(`Carte centrée sur : ${queryVal}`);
+        }
+
         // --- ASSISTANT LOCAL ENRICHI ---
         const localKnowledge = [
             {
@@ -1708,8 +1893,13 @@
                 followups: ["CAF APL", "803h travail"]
             },
             {
+                keywords: ["voyage", "voyages", "train", "sncf", "bus", "flixbus", "blablacar", "billet", "reduction", "réduction", "avion"],
+                answer: "• Bons plans voyages étudiants : compare les offres/cartes jeunes SNCF, les bus longue distance (FlixBus, BlaBlaCar Bus) et le covoiturage.\n• Astuce : réserve tôt, voyage en dehors des pointes et consulte l'onglet « Voyages & Carte ».",
+                followups: ["Budget", "Urgences"]
+            },
+            {
                 keywords: ["campus france", "etudes en france", "entretien", "pedagogique", "panier", "formation", "master", "licence"],
-                answer: "• Campus France Algérie : complète ton profil, tes vœux et tes motivations dans les délais.\n• Entretien pédagogique : prépare un discours clair reliant ton parcours, tes choix de formation et ton projet professionnel.\n• Conseil : vérifie la qualité des scans et les éventuelles exigences de traduction.",
+                answer: "• Campus France Algérie : complète ton profil, tes vœux et tes motivations dans les délais.\n• Entretien pédagogique : prépare un discours clair reliant ton parcours, tes choix de formation et ton projet professionnel.",
                 followups: ["TCF institut francais", "Visa TLScontact"]
             },
             {
@@ -1743,19 +1933,9 @@
                 followups: ["Budget", "Urgences"]
             },
             {
-                keywords: ["banque", "telephone", "téléphone", "forfait", "sim", "carte bancaire", "mobile"],
-                answer: "• Banque & Téléphone : ouvre un compte adapté aux étudiants et choisis un forfait mobile lisible.\n• Astuce : garde ton RIB à portée de main pour la CAF, un employeur ou tes remboursements.",
-                followups: ["Budget", "CAF APL"]
-            },
-            {
                 keywords: ["budget", "cout", "coût", "argent", "depenses", "dépenses", "navigo", "transport", "courses"],
                 answer: "• Budget mensuel : additionne loyer, charges/énergie, transport étudiant, courses, assurances et téléphone.\n• Outil : utilise le simulateur dans l'onglet « Vie Quotidienne & Outils ».",
                 followups: ["803h travail", "CAF APL"]
-            },
-            {
-                keywords: ["cv", "lettre", "motivation", "stage", "alternance"],
-                answer: "• Candidatures : rédige un CV clair d'une page en français et une lettre de motivation adaptée au poste ou à l'offre.\n• Astuce : mets en avant tes expériences concrètes, ta polyvalence et ta disponibilité.",
-                followups: ["803h travail"]
             },
             {
                 keywords: ["urgence", "urgences", "112", "15", "17", "18", "police", "samu", "pompiers", "danger"],
@@ -1799,8 +1979,8 @@
                 return { text: entry.answer, followups: entry.followups || [] };
             }
             return {
-                text: "Je n'ai pas trouvé de réponse précise pour cette formulation en mode local.\n\nEssaie avec des mots-clés comme : CAF, 803h, ANEF, Campus France, TCF, Visa, AVI, Logement, Visale, CVEC, Santé, Banque, Budget ou Urgences.",
-                followups: ["803h travail", "CAF APL", "Campus France TCF"]
+                text: "Je n'ai pas trouvé de réponse précise pour cette formulation en mode local.\n\nEssaie avec des mots-clés comme : CAF, 803h, ANEF, Campus France, TCF, Visa, AVI, Logement, Visale, CVEC, Santé, Voyages, Budget ou Urgences.",
+                followups: ["803h travail", "CAF APL", "Voyages tarif réduit"]
             };
         }
 
@@ -1816,7 +1996,7 @@
 
         function copyText(text) {
             if (navigator.clipboard && navigator.clipboard.writeText) {
-                navigator.clipboard.writeText(text).then(() => showToast("Réponse copiée !"));
+                navigator.clipboard.writeText(text).then(() => showToast("Copié dans le presse-papiers !"));
             }
         }
 
@@ -2254,11 +2434,14 @@
         function updateHoursSimulation() {
             const weekly = parseInt(document.getElementById('weekly-hours-slider').value, 10) || 15;
             const rate = parseFloat(document.getElementById('hourly-rate-input').value) || 12;
+            const worked = Math.min(803, Math.max(0, parseFloat(document.getElementById('worked-hours-input').value) || 0));
+            const remaining = Math.max(0, 803 - worked);
+
             document.getElementById('weekly-hours-label').textContent = `${weekly} h / semaine`;
             const maxWeeks = Math.floor(803 / weekly);
             const monthlyEst = Math.round(weekly * 4.33 * rate);
             const box = document.getElementById('hours-simulation-box');
-            box.innerHTML = `À <strong>${weekly} h/semaine</strong>, le plafond de <strong>803 h</strong> équivaut à ~<strong>${maxWeeks} semaines</strong>/an (estimation mensuelle brute à ${rate} €/h : ~<strong>${monthlyEst} €</strong>).`;
+            box.innerHTML = `Reste disponible : <strong>${remaining} h</strong> sur 803 h • À <strong>${weekly} h/sem</strong> (~${maxWeeks} sem/an), estimation mensuelle brute : ~<strong>${monthlyEst} €</strong>.`;
         }
 
         function updateCurrencyConversion() {
@@ -2350,12 +2533,37 @@
             }
         }
 
-        // --- TO-DO LIST AVEC CATÉGORIES & FILTRES ---
+        // --- TO-DO LIST AVEC CATÉGORIES, FILTRES & PACK RENTRÉE/EXAMENS ---
         function setTodoFilter(cat, btn) {
             currentTodoFilter = cat;
             document.querySelectorAll('#todo-cat-filter .filter-btn').forEach(b => b.classList.remove('active'));
             if (btn) btn.classList.add('active');
             loadTodos();
+        }
+
+        function addStudyPackTodos() {
+            const currentUser = localStorage.getItem('v3_current_user');
+            if (!currentUser) {
+                showToast("Connecte-toi pour ajouter ces tâches");
+                toggleAuthModal(true);
+                return;
+            }
+            const pack = [
+                { text: "Rentrée : télécharger l'attestation CVEC et finaliser l'inscription", category: "Admin" },
+                { text: "Rentrée : récupérer l'emploi du temps et la carte étudiante", category: "Études" },
+                { text: "Examens : préparer le planning de révisions et les annales", category: "Études" }
+            ];
+            const todos = JSON.parse(localStorage.getItem(getUserKey('todos')) || '[]');
+            let added = 0;
+            pack.forEach(item => {
+                if (!todos.some(t => t.text === item.text)) {
+                    todos.push({ text: item.text, category: item.category, completed: false });
+                    added++;
+                }
+            });
+            localStorage.setItem(getUserKey('todos'), JSON.stringify(todos));
+            loadTodos();
+            showToast(added > 0 ? `${added} tâche(s) Rentrée/Examens ajoutée(s)` : "Pack déjà présent");
         }
 
         function loadTodos() {
