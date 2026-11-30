@@ -8,33 +8,45 @@
     <link rel="icon" type="image/png" href="favicon.png">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        /* --- STYLES GÉNÉRAUX & DESIGN AMÉLIORÉ --- */
+        /* --- THÈME COHÉRENT CRÈME / ROSE & MODE SOMBRE --- */
         :root {
-            --bg-color: #f8fafc;
-            --text-color: #1e293b;
+            --bg-color: #fdfbf7;
+            --text-color: #2d2625;
             --card-bg: #ffffff;
-            --header-bg: linear-gradient(135deg, #0f172a, #1e3a8a);
-            --border-color: #e2e8f0;
+            --soft-bg: #fafaf9;
+            --header-bg: linear-gradient(135deg, #be185d, #db2777);
+            --border-color: #f5d0fe;
+            --line-color: #e7e5e4;
             --topbar-bg: #ffffff;
-            --card-text: #475569;
-            --card-title: #0f172a;
-            --primary-color: #2563eb;
-            --primary-hover: #1d4ed8;
-            --icon-bg: #eff6ff;
+            --card-text: #78716c;
+            --card-title: #2d2625;
+            --primary-color: #db2777;
+            --primary-hover: #be185d;
+            --primary-soft: #fdf2f8;
+            --icon-bg: #fdf2f8;
+            --shadow: 0 10px 25px -5px rgba(219, 39, 119, 0.08), 0 8px 10px -6px rgba(219, 39, 119, 0.06);
         }
 
-        [data-theme="dark"] {
-            --bg-color: #0f172a;
-            --text-color: #f1f5f9;
-            --card-bg: #1e293b;
-            --header-bg: linear-gradient(135deg, #020617, #0f172a);
-            --border-color: #334155;
-            --topbar-bg: #1e293b;
-            --card-text: #94a3b8;
-            --card-title: #f8fafc;
-            --primary-color: #3b82f6;
-            --primary-hover: #2563eb;
-            --icon-bg: rgba(59, 130, 246, 0.15);
+        body.dark-mode, [data-theme="dark"] {
+            --bg-color: #141115;
+            --text-color: #f5f5f4;
+            --card-bg: #1e1921;
+            --soft-bg: #27212b;
+            --header-bg: linear-gradient(135deg, #311929, #831843);
+            --border-color: #4a2540;
+            --line-color: #362e3a;
+            --topbar-bg: #1e1921;
+            --card-text: #a8a29e;
+            --card-title: #f5f5f4;
+            --primary-color: #ec4899;
+            --primary-hover: #db2777;
+            --primary-soft: #311929;
+            --icon-bg: #311929;
+            --shadow: 0 12px 28px -6px rgba(0, 0, 0, 0.45);
+        }
+
+        * {
+            box-sizing: border-box;
         }
 
         body {
@@ -43,7 +55,25 @@
             margin: 0;
             padding: 0;
             color: var(--text-color);
-            transition: background-color 0.3s, color 0.3s;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+
+        /* Agrandissement léger au survol des boutons et contrôles */
+        button, .card-btn, .category-btn, .emergency-btn, .theme-toggle-btn,
+        .hamburger-dots, .todo-delete, .logout-btn, .auth-btn, .dropdown-menu button {
+            transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        button:hover, .card-btn:hover, .category-btn:hover, .emergency-btn:hover,
+        .theme-toggle-btn:hover, .hamburger-dots:hover, .todo-delete:hover,
+        .logout-btn:hover, .auth-btn:hover, .dropdown-menu button:hover {
+            transform: scale(1.045);
+        }
+
+        button:active, .card-btn:active, .category-btn:active, .emergency-btn:active,
+        .theme-toggle-btn:active, .hamburger-dots:active, .todo-delete:active,
+        .logout-btn:active, .auth-btn:active {
+            transform: scale(0.97);
         }
 
         header {
@@ -52,19 +82,20 @@
             text-align: center;
             padding: 40px 20px;
             position: relative;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            box-shadow: var(--shadow);
+            border-bottom: 1px solid var(--border-color);
         }
 
         header h1 {
             margin: 0;
-            font-size: 2.3rem;
+            font-size: 2.2rem;
             font-weight: 800;
             letter-spacing: -0.025em;
         }
 
         header p {
-            font-size: 1.05rem;
-            opacity: 0.85;
+            font-size: 1.03rem;
+            opacity: 0.92;
             margin-top: 8px;
         }
 
@@ -80,20 +111,19 @@
         }
 
         .emergency-btn, .theme-toggle-btn, .hamburger-dots {
-            background: rgba(255, 255, 255, 0.15);
-            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.18);
+            border: 1px solid rgba(255, 255, 255, 0.28);
             color: white;
-            font-size: 1.1rem;
+            font-size: 1.05rem;
             padding: 8px 14px;
             border-radius: 10px;
             cursor: pointer;
-            transition: all 0.2s;
             backdrop-filter: blur(4px);
         }
 
         .emergency-btn {
-            background: #ef4444;
-            border-color: #dc2626;
+            background: #e11d48;
+            border-color: #be123c;
             font-weight: bold;
             font-size: 0.9rem;
             display: flex;
@@ -102,13 +132,11 @@
         }
 
         .emergency-btn:hover {
-            background: #dc2626;
-            transform: scale(1.03);
+            background: #be123c;
         }
 
         .theme-toggle-btn:hover, .hamburger-dots:hover {
             background: rgba(255, 255, 255, 0.3);
-            transform: scale(1.05);
         }
 
         /* Menu déroulant épuré */
@@ -119,7 +147,7 @@
             top: 50px;
             background: var(--card-bg);
             color: var(--text-color);
-            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.2);
+            box-shadow: var(--shadow);
             border-radius: 12px;
             overflow: hidden;
             width: 220px;
@@ -143,11 +171,10 @@
             color: var(--text-color);
             cursor: pointer;
             text-decoration: none;
-            transition: background 0.2s;
         }
 
         .dropdown-menu button:hover {
-            background-color: rgba(59, 130, 246, 0.1);
+            background-color: var(--primary-soft);
             color: var(--primary-color);
         }
 
@@ -157,7 +184,7 @@
             padding: 0 20px;
         }
 
-        /* MENU DES BOUTONS DE CATÉGORIES (Mobile scrollable) */
+        /* MENU DES BOUTONS DE CATÉGORIES */
         .categories-nav {
             display: flex;
             justify-content: center;
@@ -187,22 +214,20 @@
             cursor: pointer;
             min-width: 100px;
             flex-shrink: 0;
-            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
             color: var(--text-color);
-            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+            box-shadow: var(--shadow);
         }
 
         .category-btn:hover {
             border-color: var(--primary-color);
-            transform: translateY(-3px);
-            box-shadow: 0 6px 15px rgba(37, 99, 235, 0.1);
+            background: var(--primary-soft);
+            color: var(--primary-color);
         }
 
         .category-btn.active {
             background-color: var(--primary-color);
             border-color: var(--primary-color);
             color: white;
-            box-shadow: 0 6px 15px rgba(37, 99, 235, 0.25);
         }
 
         .category-icon {
@@ -222,11 +247,11 @@
 
         .tab-content.active {
             display: block;
-            animation: fadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+            animation: fadeIn 0.3s ease-out;
         }
 
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
+            from { opacity: 0; transform: translateY(8px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
@@ -250,18 +275,17 @@
             background: var(--card-bg);
             border-radius: 18px;
             padding: 28px;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+            box-shadow: var(--shadow);
             text-align: center;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             border: 1px solid var(--border-color);
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s ease, box-shadow 0.2s ease;
         }
 
         .card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.07);
+            transform: scale(1.02);
             border-color: var(--primary-color);
         }
 
@@ -269,17 +293,18 @@
             width: 60px;
             height: 60px;
             background: var(--icon-bg);
+            border: 1px solid var(--border-color);
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
             margin: 0 auto 16px auto;
             font-size: 1.8rem;
-            transition: transform 0.3s;
+            transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
 
         .card:hover .card-icon-wrapper {
-            transform: scale(1.1);
+            transform: scale(1.12);
         }
 
         .card h3 {
@@ -307,14 +332,12 @@
             font-weight: 600;
             font-size: 0.9rem;
             margin-top: auto;
-            transition: background-color 0.2s, transform 0.2s;
             border: none;
             cursor: pointer;
         }
 
         .card-btn:hover {
             background-color: var(--primary-hover);
-            transform: translateY(-1px);
         }
 
         /* --- CALCULATEUR DE BUDGET --- */
@@ -324,7 +347,7 @@
             background: var(--card-bg);
             padding: 35px;
             border-radius: 18px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+            box-shadow: var(--shadow);
             border: 1px solid var(--border-color);
         }
 
@@ -352,8 +375,8 @@
         .budget-row input {
             width: 130px;
             padding: 10px 14px;
-            border: 1px solid var(--border-color);
-            background: var(--bg-color);
+            border: 1px solid var(--line-color);
+            background: var(--soft-bg);
             color: var(--text-color);
             border-radius: 10px;
             font-size: 0.95rem;
@@ -362,7 +385,7 @@
         }
 
         .budget-result {
-            background: var(--bg-color);
+            background: var(--primary-soft);
             padding: 22px;
             border-radius: 14px;
             border: 1px solid var(--border-color);
@@ -388,7 +411,7 @@
             background: var(--card-bg);
             padding: 35px;
             border-radius: 18px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+            box-shadow: var(--shadow);
             border: 1px solid var(--border-color);
         }
 
@@ -401,8 +424,8 @@
         .todo-form input {
             flex: 1;
             padding: 12px 16px;
-            border: 1px solid var(--border-color);
-            background: var(--bg-color);
+            border: 1px solid var(--line-color);
+            background: var(--soft-bg);
             color: var(--text-color);
             border-radius: 12px;
             font-size: 0.95rem;
@@ -422,31 +445,30 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            background: var(--bg-color);
+            background: var(--soft-bg);
             padding: 14px 18px;
             border-radius: 14px;
-            border: 1px solid var(--border-color);
+            border: 1px solid var(--line-color);
         }
 
         .todo-item.completed span {
             text-decoration: line-through;
-            opacity: 0.5;
+            opacity: 0.55;
         }
 
         .todo-delete {
-            background: #ef4444;
-            color: white;
+            background: #ffe4e6;
+            color: #e11d48;
             border: none;
             padding: 6px 12px;
             border-radius: 10px;
             cursor: pointer;
             font-size: 0.85rem;
             font-weight: 600;
-            transition: background 0.2s;
         }
 
         .todo-delete:hover {
-            background: #dc2626;
+            background: #fecdd3;
         }
 
         /* --- FAQ --- */
@@ -461,7 +483,7 @@
         .faq-item {
             background: var(--card-bg);
             border-radius: 14px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+            box-shadow: var(--shadow);
             overflow: hidden;
             border: 1px solid var(--border-color);
             border-left: 5px solid var(--primary-color);
@@ -479,7 +501,7 @@
         }
 
         .faq-question:hover {
-            background-color: rgba(59, 130, 246, 0.03);
+            background-color: var(--primary-soft);
         }
 
         .faq-answer {
@@ -501,7 +523,7 @@
             background: var(--card-bg);
             padding: 35px;
             border-radius: 18px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+            box-shadow: var(--shadow);
             border: 1px solid var(--border-color);
         }
 
@@ -513,8 +535,8 @@
 
         .contact-form input, .contact-form textarea {
             padding: 12px 16px;
-            border: 1px solid var(--border-color);
-            background: var(--bg-color);
+            border: 1px solid var(--line-color);
+            background: var(--soft-bg);
             color: var(--text-color);
             border-radius: 12px;
             font-size: 0.95rem;
@@ -534,29 +556,29 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(15, 23, 42, 0.85);
+            background: rgba(20, 17, 21, 0.78);
             display: flex;
             justify-content: center;
             align-items: center;
             z-index: 1000;
-            backdrop-filter: blur(8px);
+            backdrop-filter: blur(6px);
         }
 
         .auth-box {
             background: var(--card-bg);
             padding: 40px 30px;
             border-radius: 20px;
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+            box-shadow: var(--shadow);
             width: 90%;
             max-width: 420px;
             text-align: center;
-            animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            animation: slideUp 0.35s ease-out;
             color: var(--text-color);
             border: 1px solid var(--border-color);
         }
 
         @keyframes slideUp {
-            from { opacity: 0; transform: translateY(20px); }
+            from { opacity: 0; transform: translateY(16px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
@@ -598,11 +620,11 @@
 
         .auth-form input {
             padding: 12px 14px;
-            border: 1px solid var(--border-color);
+            border: 1px solid var(--line-color);
             border-radius: 12px;
             font-size: 0.95rem;
             outline: none;
-            background-color: var(--bg-color);
+            background-color: var(--soft-bg);
             color: var(--text-color);
         }
 
@@ -616,7 +638,6 @@
             cursor: pointer;
             font-weight: 700;
             margin-top: 10px;
-            transition: background 0.2s;
         }
 
         .auth-btn:hover {
@@ -636,10 +657,10 @@
         }
 
         .auth-error {
-            color: #ef4444;
+            color: #e11d48;
             font-size: 0.85rem;
             margin-top: 12px;
-            background-color: rgba(239, 68, 68, 0.1);
+            background-color: rgba(225, 29, 72, 0.1);
             padding: 10px;
             border-radius: 10px;
             display: none;
@@ -655,25 +676,24 @@
         }
 
         #welcome-user-message {
-            font-weight: 600;
+            font-weight: 700;
             color: var(--primary-color);
             font-size: 0.95rem;
         }
 
         .logout-btn {
-            background-color: #ef4444;
-            color: white;
+            background-color: #ffe4e6;
+            color: #e11d48;
             border: none;
             padding: 6px 14px;
             border-radius: 10px;
             cursor: pointer;
             font-weight: 600;
             font-size: 0.85rem;
-            transition: background 0.2s;
         }
 
         .logout-btn:hover {
-            background-color: #dc2626;
+            background-color: #fecdd3;
         }
 
         footer {
@@ -696,8 +716,8 @@
             text-decoration: underline;
         }
 
-        body.logged-out main, 
-        body.logged-out header, 
+        body.logged-out main,
+        body.logged-out header,
         body.logged-out footer,
         body.logged-out .user-top-bar {
             display: none !important;
@@ -709,7 +729,7 @@
     <!-- ÉCRAN D'AUTHENTIFICATION -->
     <div id="auth-modal" class="auth-overlay">
         <div class="auth-box">
-            <div class="auth-header-icon">🎓</div>
+            <div class="auth-header-icon">🌸</div>
             <h2 id="auth-title">Crée ton profil étudiant</h2>
             <p id="auth-subtitle" class="auth-subtitle">Rejoins le guide pour accéder à toutes les ressources.</p>
             
@@ -767,7 +787,7 @@
             </div>
         </div>
 
-        <h1>🎓 Guide de Survie Étudiante & Internationale</h1>
+        <h1>🌸 Guide de Survie Étudiante &amp; Internationale</h1>
         <p>Toutes les clés pour réussir ton installation et ta vie étudiante en France.</p>
     </header>
 
@@ -793,11 +813,11 @@
             </button>
             <button class="category-btn" onclick="openCategory(event, 'culture')">
                 <span class="category-icon">🎟️</span>
-                <span class="category-title">Culture & Sport</span>
+                <span class="category-title">Culture &amp; Sport</span>
             </button>
             <button class="category-btn" onclick="openCategory(event, 'etudes')">
                 <span class="category-icon">💻</span>
-                <span class="category-title">Études & Outils</span>
+                <span class="category-title">Études &amp; Outils</span>
             </button>
             <button class="category-btn" onclick="openCategory(event, 'transports')">
                 <span class="category-icon">🚆</span>
@@ -805,7 +825,7 @@
             </button>
             <button class="category-btn" onclick="openCategory(event, 'travail')">
                 <span class="category-icon">💼</span>
-                <span class="category-title">Travail & Jobs</span>
+                <span class="category-title">Travail &amp; Jobs</span>
             </button>
             <button class="category-btn" onclick="openCategory(event, 'aide-alimentaire')">
                 <span class="category-icon">🧺</span>
@@ -821,34 +841,34 @@
 
         <!-- 0. URGENSES -->
         <div id="urgence" class="tab-content">
-            <h2 class="section-title" style="color: #ef4444;">🚨 Numéros d'Urgence & Aide en 1 Clic</h2>
+            <h2 class="section-title" style="color: #e11d48;">🚨 Numéros d'Urgence &amp; Aide en 1 Clic</h2>
             <p style="text-align: center; color: var(--card-text); max-width: 800px; margin: 0 auto 25px auto;">
                 En cas de situation d'urgence vitale, médicale, sécuritaire ou de détresse psychologique, compose immédiatement ces numéros gratuits (24h/24 et 7j/7) :
             </p>
             <div class="grid-container">
-                <div class="card" style="border-top: 4px solid #ef4444;">
-                    <div class="card-icon-wrapper" style="background: rgba(239, 68, 68, 0.1);">🇪🇺</div>
+                <div class="card" style="border-top: 4px solid #e11d48;">
+                    <div class="card-icon-wrapper">🇪🇺</div>
                     <h3>112 — Urgence Européenne</h3>
                     <p>Numéro d'urgence unique valable dans toute l'Union Européenne pour joindre les secours rapidement.</p>
-                    <a href="tel:112" class="card-btn" style="background-color: #ef4444;">Appeler le 112</a>
+                    <a href="tel:112" class="card-btn" style="background-color: #e11d48;">Appeler le 112</a>
                 </div>
-                <div class="card" style="border-top: 4px solid #ef4444;">
-                    <div class="card-icon-wrapper" style="background: rgba(239, 68, 68, 0.1);">🚑</div>
+                <div class="card" style="border-top: 4px solid #e11d48;">
+                    <div class="card-icon-wrapper">🚑</div>
                     <h3>15 — SAMU (Urgences Médicales)</h3>
                     <p>En cas de problème médical grave ou d'urgence vitale nécessitant une ambulance ou un médecin urgentiste.</p>
-                    <a href="tel:15" class="card-btn" style="background-color: #ef4444;">Appeler le 15</a>
+                    <a href="tel:15" class="card-btn" style="background-color: #e11d48;">Appeler le 15</a>
                 </div>
-                <div class="card" style="border-top: 4px solid #ef4444;">
-                    <div class="card-icon-wrapper" style="background: rgba(239, 68, 68, 0.1);">👮</div>
+                <div class="card" style="border-top: 4px solid #e11d48;">
+                    <div class="card-icon-wrapper">👮</div>
                     <h3>17 — Police Secours</h3>
                     <p>En cas d'agression, de cambriolage ou de situation nécessitant l'intervention immédiate des forces de l'ordre.</p>
-                    <a href="tel:17" class="card-btn" style="background-color: #ef4444;">Appeler le 17</a>
+                    <a href="tel:17" class="card-btn" style="background-color: #e11d48;">Appeler le 17</a>
                 </div>
-                <div class="card" style="border-top: 4px solid #ef4444;">
-                    <div class="card-icon-wrapper" style="background: rgba(239, 68, 68, 0.1);">🚒</div>
+                <div class="card" style="border-top: 4px solid #e11d48;">
+                    <div class="card-icon-wrapper">🚒</div>
                     <h3>18 — Pompiers</h3>
                     <p>Pour tout incendie, accident domestique ou situation de péril immédiat nécessitant les sapeurs-pompiers.</p>
-                    <a href="tel:18" class="card-btn" style="background-color: #ef4444;">Appeler le 18</a>
+                    <a href="tel:18" class="card-btn" style="background-color: #e11d48;">Appeler le 18</a>
                 </div>
                 <div class="card" style="border-top: 4px solid var(--primary-color);">
                     <div class="card-icon-wrapper">🧠</div>
@@ -868,13 +888,13 @@
             <div class="grid-container">
                 <div class="card">
                     <div class="card-icon-wrapper">📱</div>
-                    <h3>1. Téléphone & Bons Plans Parrainage</h3>
+                    <h3>1. Téléphone &amp; Bons Plans Parrainage</h3>
                     <p><strong>Attention :</strong> N'achète surtout pas de puce à l'aéroport (tarifs excessifs). Profite du wifi des gares/aéroports.<br><br><strong>Offre -50% Lebara :</strong> Je dispose d'un lien de parrainage exclusif pour obtenir -50% sur tes 2 premiers mois. Contacte-moi directement pour que je t'envoie le lien !</p>
                     <button class="card-btn" onclick="openCategory(event, 'contact')">Demander mon lien Lebara</button>
                 </div>
                 <div class="card">
                     <div class="card-icon-wrapper">🏦</div>
-                    <h3>2. Compte Bancaire & Parrainage (Boursorama / Hello Bank)</h3>
+                    <h3>2. Compte Bancaire &amp; Parrainage (Boursorama / Hello Bank)</h3>
                     <p>Indispensable pour déposer ton argent et recevoir la CAF/bourses.<br><br><strong>Important :</strong> Pour ouvrir un compte bancaire (notamment en ligne), tu dois posséder un <strong>titre de séjour valide</strong>.<br><br>Tu souhaites toucher une prime de parrainage chez <strong>Boursorama</strong> ou <strong>Hello Bank</strong> ? Écris-moi pour obtenir mes liens d'invitation !</p>
                     <button class="card-btn" onclick="openCategory(event, 'contact')">Demander mes liens banques</button>
                 </div>
@@ -889,7 +909,7 @@
 
         <!-- 2. DÉMARCHES -->
         <div id="demarches" class="tab-content">
-            <h2 class="section-title">📋 Démarches Administratives & Bancaires</h2>
+            <h2 class="section-title">📋 Démarches Administratives &amp; Bancaires</h2>
             <div class="grid-container">
                 <div class="card">
                     <div class="card-icon-wrapper">🛂</div>
@@ -920,7 +940,7 @@
 
         <!-- 3. LOGEMENT -->
         <div id="logement" class="tab-content">
-            <h2 class="section-title">🏠 Logement & Résidences Étudiantes</h2>
+            <h2 class="section-title">🏠 Logement &amp; Résidences Étudiantes</h2>
             <p style="text-align: center; color: var(--card-text); max-width: 800px; margin: 0 auto 25px auto;">
                 Trouver un logement en France peut être complexe. Voici un large choix de plateformes et de résidences pour t'aider dans ta recherche :
             </p>
@@ -939,14 +959,14 @@
                 </div>
                 <div class="card">
                     <div class="card-icon-wrapper">🏡</div>
-                    <h3>Résidences Privées & Gestionnaires</h3>
+                    <h3>Résidences Privées &amp; Gestionnaires</h3>
                     <p>Un large choix de résidences étudiantes partenaires à travers la France :<br>
-                    • <strong>Fac Habitat & Arpej</strong><br>
-                    • <strong>Studefi & Espacil</strong><br>
-                    • <strong>Les Estudines & Nexity Studea</strong><br>
-                    • <strong>Cardinal Campus & Kley</strong><br>
-                    • <strong>Campsea & Studelites</strong><br>
-                    • <strong>Les Belles Années</strong></p>
+- <strong>Fac Habitat &amp; Arpej</strong><br>
+- <strong>Studefi &amp; Espacil</strong><br>
+- <strong>Les Estudines &amp; Nexity Studea</strong><br>
+- <strong>Cardinal Campus &amp; Kley</strong><br>
+- <strong>Campsea &amp; Studelites</strong><br>
+- <strong>Les Belles Années</strong></p>
                     <a href="https://www.google.com/search?q=residence+etudiante+privee+france" target="_blank" class="card-btn">Explorer les résidences</a>
                 </div>
                 <div class="card">
@@ -978,14 +998,14 @@
                         <input type="number" id="b-transport" value="38" oninput="calculateBudget()">
                     </div>
                     <div class="budget-row">
-                        <label>📱 Téléphone & Internet :</label>
+                        <label>📱 Téléphone &amp; Internet :</label>
                         <input type="number" id="b-telecom" value="20" oninput="calculateBudget()">
                     </div>
                     <div class="budget-row">
-                        <label>🎉 Loisirs & Divers :</label>
+                        <label>🎉 Loisirs &amp; Divers :</label>
                         <input type="number" id="b-loisirs" value="50" oninput="calculateBudget()">
                     </div>
-                    <hr style="border: 0; border-top: 1px solid var(--border-color); margin: 10px 0;">
+                    <hr style="border: 0; border-top: 1px solid var(--line-color); margin: 10px 0;">
                     <div class="budget-row">
                         <label>💶 Revenus totaux (Bourse, CAF, Job, Parents) :</label>
                         <input type="number" id="b-revenus" value="850" oninput="calculateBudget()">
@@ -1001,7 +1021,7 @@
 
         <!-- 5. CULTURE, LOISIRS & SPORT -->
         <div id="culture" class="tab-content">
-            <h2 class="section-title">🎟️ Bons Plans Culture, Loisirs & Sport</h2>
+            <h2 class="section-title">🎟️ Bons Plans Culture, Loisirs &amp; Sport</h2>
             <div class="grid-container">
                 <div class="card">
                     <div class="card-icon-wrapper">🎨</div>
@@ -1017,12 +1037,12 @@
                 </div>
                 <div class="card">
                     <div class="card-icon-wrapper">📚</div>
-                    <h3>Bibliothèques & Espaces de Révision</h3>
+                    <h3>Bibliothèques &amp; Espaces de Révision</h3>
                     <p>Accède gratuitement à un large choix d'espaces de travail calmes et documentés à travers la France :<br>
-                    • <strong>La BPI</strong> (Bibliothèque Publique d'Information au Centre Pompidou à Paris)<br>
-                    • <strong>La Bibliothèque Sainte-Geneviève</strong> (BSG)<br>
-                    • <strong>Les Bibliothèques Universitaires (BU)</strong> de ton campus<br>
-                    • <strong>Les Bibliothèques municipales</strong> de ta ville</p>
+- <strong>La BPI</strong> (Bibliothèque Publique d'Information au Centre Pompidou à Paris)<br>
+- <strong>La Bibliothèque Sainte-Geneviève</strong> (BSG)<br>
+- <strong>Les Bibliothèques Universitaires (BU)</strong> de ton campus<br>
+- <strong>Les Bibliothèques municipales</strong> de ta ville</p>
                     <a href="https://www.bpi.fr/" target="_blank" class="card-btn">Découvrir la BPI</a>
                 </div>
             </div>
@@ -1030,7 +1050,7 @@
 
         <!-- 6. RÉUSSITE & OUTILS NUMÉRIQUES -->
         <div id="etudes" class="tab-content">
-            <h2 class="section-title">💻 Réussite Étudiante & Outils Numériques</h2>
+            <h2 class="section-title">💻 Réussite Étudiante &amp; Outils Numériques</h2>
             <div class="grid-container">
                 <div class="card">
                     <div class="card-icon-wrapper">🗣️</div>
@@ -1040,9 +1060,9 @@
                 </div>
                 <div class="card">
                     <div class="card-icon-wrapper">📄</div>
-                    <h3>CV & Lettre de Motivation</h3>
+                    <h3>CV &amp; Lettre de Motivation</h3>
                     <p>Conseils clés pour rédiger ton CV aux normes françaises sur une seule page et structurer ta lettre de motivation formelle.</p>
-                    <a href="https://www.welcomethejungle.com/fr/articles/modele-cv-etudiant" target="_blank" class="card-btn">Modèles & Astuces CV</a>
+                    <a href="https://www.welcomethejungle.com/fr/articles/modele-cv-etudiant" target="_blank" class="card-btn">Modèles &amp; Astuces CV</a>
                 </div>
                 <div class="card">
                     <div class="card-icon-wrapper">📂</div>
@@ -1055,7 +1075,7 @@
 
         <!-- 7. TRANSPORTS -->
         <div id="transports" class="tab-content">
-            <h2 class="section-title">🚆 Transports & Vie Pratique</h2>
+            <h2 class="section-title">🚆 Transports &amp; Vie Pratique</h2>
             <div class="grid-container">
                 <div class="card">
                     <div class="card-icon-wrapper">🎫</div>
@@ -1074,33 +1094,33 @@
 
         <!-- 8. TRAVAIL & JOBS -->
         <div id="travail" class="tab-content">
-            <h2 class="section-title">💼 Travail, Jobs Étudiants & Plateformes de Recherche</h2>
+            <h2 class="section-title">💼 Travail, Jobs Étudiants &amp; Plateformes de Recherche</h2>
             <p style="text-align: center; color: var(--card-text); max-width: 800px; margin: 0 auto 25px auto;">
                 Retrouve ci-dessous toutes les plateformes de recherche d'emploi et de jobs étudiants pour financer tes études, ainsi que les règles applicables :
             </p>
             <div class="grid-container">
                 <div class="card">
                     <div class="card-icon-wrapper">🔍</div>
-                    <h3>Plateformes Généralistes & Offres</h3>
+                    <h3>Plateformes Généralistes &amp; Offres</h3>
                     <p>Explore un large choix de sites pour postuler à des jobs étudiants ou des alternances :<br>
-                    • <strong>LinkedIn & Indeed</strong><br>
-                    • <strong>Hellowork & Welcome to the Jungle</strong><br>
-                    • <strong>1 Jeune 1 Solution</strong><br>
-                    • <strong>Jobaviz</strong> (le portail du Crous)</p>
+- <strong>LinkedIn &amp; Indeed</strong><br>
+- <strong>Hellowork &amp; Welcome to the Jungle</strong><br>
+- <strong>1 Jeune 1 Solution</strong><br>
+- <strong>Jobaviz</strong> (le portail du Crous)</p>
                     <a href="https://fr.indeed.com/" target="_blank" class="card-btn">Chercher sur Indeed</a>
                 </div>
                 <div class="card">
                     <div class="card-icon-wrapper">⚡</div>
-                    <h3>Missions Courtes & Services à la Personne</h3>
+                    <h3>Missions Courtes &amp; Services à la Personne</h3>
                     <p>Pour des missions flexibles adaptées à ton emploi du temps de cours :<br>
-                    • <strong>Side & Student Pop</strong><br>
-                    • <strong>Iziwork</strong><br>
-                    • <strong>Yoojo</strong> (petits boulots et services)</p>
+- <strong>Side &amp; Student Pop</strong><br>
+- <strong>Iziwork</strong><br>
+- <strong>Yoojo</strong> (petits boulots et services)</p>
                     <a href="https://www.studentpop.fr/" target="_blank" class="card-btn">Voir Student Pop</a>
                 </div>
                 <div class="card">
                     <div class="card-icon-wrapper">⏱️</div>
-                    <h3>Règles & Quotas de Travail</h3>
+                    <h3>Règles &amp; Quotas de Travail</h3>
                     <p>Le temps de travail étudiant est réglementé. Pour les étudiants étrangers soumis à autorisation ou formalités spécifiques, veille à respecter les plafonds légaux (et les quotas horaires annuels) pour ne pas rencontrer de difficultés lors du renouvellement en préfecture.</p>
                     <a href="https://www.service-public.fr/particuliers/vosdroits/F2713" target="_blank" class="card-btn">Consulter la réglementation</a>
                 </div>
@@ -1109,14 +1129,14 @@
 
         <!-- 9. AIDE ALIMENTAIRE -->
         <div id="aide-alimentaire" class="tab-content">
-            <h2 class="section-title">🧺 Aide Alimentaire, Kits d'Hygiène & Soutien Social</h2>
+            <h2 class="section-title">🧺 Aide Alimentaire, Kits d'Hygiène &amp; Soutien Social</h2>
             <p style="text-align: center; color: var(--card-text); max-width: 800px; margin: 0 auto 25px auto;">
                 Plusieurs organismes et associations se mobilisent pour aider les étudiants à subvenir à leurs besoins alimentaires et leur fournir des kits d'hygiène essentiels :
             </p>
             <div class="grid-container">
                 <div class="card">
                     <div class="card-icon-wrapper">🍲</div>
-                    <h3>Les Restos du Cœur & Secours (Populaire / Catholique)</h3>
+                    <h3>Les Restos du Cœur &amp; Secours (Populaire / Catholique)</h3>
                     <p>Distributions hebdomadaires de denrées et kits d'hygiène.<br><br><strong>Comment faire :</strong> Rends-toi sur place muni d'une pièce d'identité et d'un certificat de scolarité.</p>
                     <a href="https://www.restosducoeur.org/" target="_blank" class="card-btn">Trouver un centre</a>
                 </div>
@@ -1198,7 +1218,7 @@
     </main>
 
     <footer>
-        <p>Guide mis à jour — Version 2 | <a href="index0.html">Voir la Version 1</a></p>
+        <p>Guide mis à jour — Version 2 | <a href="index0.html">Voir la Version 1</a> • <a href="index.html">Accueil des versions</a></p>
     </footer>
 
     <!-- SCRIPT JAVASCRIPT -->
@@ -1303,26 +1323,33 @@
 
             outputEl.innerText = resteAVivre + " €";
             if (resteAVivre >= 0) {
-                resultBox.style.backgroundColor = "rgba(16, 185, 129, 0.1)";
+                resultBox.style.backgroundColor = "rgba(16, 185, 129, 0.12)";
                 outputEl.style.color = "#10b981";
             } else {
-                resultBox.style.backgroundColor = "rgba(239, 68, 68, 0.1)";
-                outputEl.style.color = "#ef4444";
+                resultBox.style.backgroundColor = "rgba(225, 29, 72, 0.12)";
+                outputEl.style.color = "#e11d48";
             }
         }
 
-        function toggleTheme() {
-            const currentTheme = document.documentElement.getAttribute('data-theme');
+        function updateThemeIcon() {
             const themeBtn = document.getElementById('theme-btn');
-            if (currentTheme === 'dark') {
-                document.documentElement.removeAttribute('data-theme');
-                localStorage.setItem('theme', 'light');
-                themeBtn.innerText = '🌙';
-            } else {
+            if (!themeBtn) return;
+            const isDark = document.body.classList.contains('dark-mode') || document.documentElement.getAttribute('data-theme') === 'dark';
+            themeBtn.innerText = isDark ? '☀️' : '🌙';
+        }
+
+        function toggleTheme() {
+            const isDark = document.body.classList.toggle('dark-mode');
+            if (isDark) {
                 document.documentElement.setAttribute('data-theme', 'dark');
                 localStorage.setItem('theme', 'dark');
-                themeBtn.innerText = '☀️';
+                localStorage.setItem('guide_v3_theme', 'dark');
+            } else {
+                document.documentElement.removeAttribute('data-theme');
+                localStorage.setItem('theme', 'light');
+                localStorage.setItem('guide_v3_theme', 'light');
             }
+            updateThemeIcon();
         }
 
         function getTodoKey() {
@@ -1382,11 +1409,12 @@
         }
 
         window.onload = function() {
-            const savedTheme = localStorage.getItem('theme');
+            const savedTheme = localStorage.getItem('theme') || localStorage.getItem('guide_v3_theme');
             if (savedTheme === 'dark') {
+                document.body.classList.add('dark-mode');
                 document.documentElement.setAttribute('data-theme', 'dark');
-                document.getElementById('theme-btn').innerText = '☀️';
             }
+            updateThemeIcon();
 
             if (localStorage.getItem('isLoggedIn') === 'true') {
                 const currentUser = localStorage.getItem('currentUser');
