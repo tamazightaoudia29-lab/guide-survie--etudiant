@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Guide Étudiant Algérie-France — v4</title>
+    <title>Guide Étudiant Algérie-France — v3.2</title>
     <link rel="icon" type="image/png" href="favicon.png">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
@@ -51,7 +51,7 @@
 
         header {
             width: 100%;
-            padding: 1.1rem 2rem;
+            padding: 0.9rem 1.6rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -59,71 +59,145 @@
             border-bottom: 1px solid var(--border-color);
             background: var(--card-bg);
             box-shadow: var(--shadow);
-            flex-wrap: wrap;
-            gap: 0.8rem;
             position: sticky;
             top: 0;
-            z-index: 500;
+            z-index: 600;
         }
 
         .logo {
             font-weight: 800;
-            font-size: 1.15rem;
+            font-size: 1.08rem;
             color: var(--primary);
             letter-spacing: -0.02em;
+            white-space: nowrap;
         }
 
-        .user-panel {
+        .header-right {
             display: flex;
             align-items: center;
-            gap: 0.75rem;
-            font-size: 0.88rem;
-            font-weight: 600;
-            flex-wrap: wrap;
+            gap: 0.65rem;
+            position: relative;
         }
 
-        .theme-btn {
-            background: var(--soft-bg);
-            color: var(--text-color);
-            border: 1px solid var(--line-color);
-            padding: 0.48rem 0.8rem;
-            border-radius: 0.55rem;
-            cursor: pointer;
+        .user-badge {
             font-size: 0.84rem;
             font-weight: 600;
-            transition: all 0.2s ease;
+            color: var(--text-muted);
+            max-width: 180px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
         }
 
-        .theme-btn:hover {
+        /* Tout petit menu burger */
+        .burger-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 0.6rem;
+            border: 1px solid var(--line-color);
+            background: var(--soft-bg);
+            color: var(--text-color);
+            display: inline-flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            padding: 0;
+        }
+
+        .burger-btn:hover {
             border-color: var(--primary);
             color: var(--primary);
         }
 
-        .login-trigger-btn {
-            background: var(--primary);
-            color: white;
-            border: none;
-            padding: 0.52rem 1rem;
-            border-radius: 0.55rem;
-            cursor: pointer;
-            font-size: 0.85rem;
-            font-weight: 600;
-            transition: background-color 0.2s ease, transform 0.15s ease;
+        .burger-line {
+            width: 16px;
+            height: 2px;
+            background: currentColor;
+            border-radius: 2px;
+            transition: transform 0.2s ease, opacity 0.2s ease;
         }
 
-        .login-trigger-btn:hover {
-            background: var(--primary-hover);
-            transform: translateY(-1px);
+        .burger-btn.open .burger-line:nth-child(1) {
+            transform: translateY(6px) rotate(45deg);
+        }
+
+        .burger-btn.open .burger-line:nth-child(2) {
+            opacity: 0;
+        }
+
+        .burger-btn.open .burger-line:nth-child(3) {
+            transform: translateY(-6px) rotate(-45deg);
+        }
+
+        .burger-menu {
+            position: absolute;
+            top: calc(100% + 8px);
+            right: 0;
+            width: 245px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 0.9rem;
+            box-shadow: var(--shadow);
+            padding: 0.55rem;
+            display: none;
+            flex-direction: column;
+            gap: 0.25rem;
+            z-index: 900;
+            animation: fadeIn 0.18s ease-out;
+        }
+
+        .burger-menu.open {
+            display: flex;
+        }
+
+        .burger-section-label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--text-muted);
+            padding: 0.35rem 0.65rem 0.15rem;
+        }
+
+        .burger-item {
+            background: none;
+            border: none;
+            width: 100%;
+            text-align: left;
+            padding: 0.55rem 0.7rem;
+            border-radius: 0.55rem;
+            font-size: 0.86rem;
+            font-weight: 600;
+            color: var(--text-color);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+
+        .burger-item:hover {
+            background: var(--primary-soft);
+            color: var(--primary);
+        }
+
+        .burger-divider {
+            height: 1px;
+            background: var(--line-color);
+            margin: 0.3rem 0;
         }
 
         main {
             max-width: 1020px;
             width: 92%;
-            margin: 2.2rem auto;
+            margin: 2rem auto;
             background: var(--card-bg);
             border: 1px solid var(--border-color);
             border-radius: 1.35rem;
-            padding: 2.4rem;
+            padding: 2.3rem;
             box-sizing: border-box;
             box-shadow: var(--shadow);
         }
@@ -136,35 +210,35 @@
         h1 {
             text-align: center;
             margin-top: 0;
-            font-size: 1.95rem;
+            font-size: 1.9rem;
         }
 
         .hero-subtitle {
             text-align: center;
             color: var(--text-muted);
-            margin: 0.5rem auto 1.8rem auto;
-            max-width: 640px;
+            margin: 0.5rem auto 1.7rem auto;
+            max-width: 650px;
             line-height: 1.55;
         }
 
         /* Navigation par onglets */
         .portal-tabs {
             display: flex;
-            gap: 0.6rem;
+            gap: 0.55rem;
             justify-content: center;
-            margin-bottom: 2rem;
+            margin-bottom: 1.8rem;
             flex-wrap: wrap;
             border-bottom: 1px solid var(--line-color);
-            padding-bottom: 1.1rem;
+            padding-bottom: 1rem;
         }
 
         .tab-btn {
             background: var(--soft-bg);
             border: 1px solid var(--line-color);
-            padding: 0.65rem 1.25rem;
+            padding: 0.62rem 1.15rem;
             border-radius: 0.7rem;
             font-weight: 600;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             color: var(--text-muted);
             cursor: pointer;
             transition: all 0.2s ease;
@@ -188,27 +262,26 @@
 
         .tab-content.active-tab {
             display: block;
-            animation: fadeIn 0.28s ease-out;
+            animation: fadeIn 0.26s ease-out;
         }
 
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(8px); }
+            from { opacity: 0; transform: translateY(7px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* Barre d'étapes du diagnostic */
         .stepper-pills {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
             gap: 0.5rem;
-            margin-bottom: 1.5rem;
+            margin-bottom: 1.4rem;
         }
 
         .step-pill {
             background: var(--soft-bg);
             border: 1px solid var(--line-color);
             border-radius: 0.65rem;
-            padding: 0.65rem 0.5rem;
+            padding: 0.6rem 0.5rem;
             text-align: center;
             font-size: 0.8rem;
             font-weight: 600;
@@ -228,7 +301,6 @@
             color: var(--accent);
         }
 
-        /* Modal d'authentification */
         .auth-overlay {
             position: fixed;
             inset: 0;
@@ -246,10 +318,10 @@
 
         .auth-box {
             background: var(--card-bg);
-            padding: 2.2rem;
+            padding: 2.1rem;
             border-radius: 1.15rem;
             width: 90%;
-            max-width: 410px;
+            max-width: 400px;
             box-shadow: var(--shadow);
             border: 1px solid var(--border-color);
             text-align: center;
@@ -270,35 +342,41 @@
         .auth-form {
             display: flex;
             flex-direction: column;
-            gap: 0.9rem;
-            margin-top: 1.4rem;
+            gap: 0.85rem;
+            margin-top: 1.3rem;
             text-align: left;
         }
 
         .input-group {
             display: flex;
             flex-direction: column;
-            gap: 0.4rem;
-            margin-bottom: 0.85rem;
+            gap: 0.38rem;
+            margin-bottom: 0.8rem;
         }
 
         .input-group label {
-            font-size: 0.85rem;
+            font-size: 0.84rem;
             font-weight: 600;
             color: var(--text-muted);
         }
 
-        select, input[type="text"], input[type="email"], input[type="password"], textarea, input[type="number"], input[type="date"] {
+        select, input[type="text"], input[type="email"], input[type="password"], textarea, input[type="number"], input[type="date"], input[type="range"] {
             width: 100%;
-            padding: 0.8rem 0.9rem;
+            padding: 0.78rem 0.9rem;
             border-radius: 0.65rem;
             border: 1px solid var(--line-color);
             background: var(--soft-bg);
             color: var(--text-color);
-            font-size: 0.94rem;
+            font-size: 0.93rem;
             box-sizing: border-box;
             font-family: inherit;
-            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        input[type="range"] {
+            padding: 0.35rem 0;
+            accent-color: var(--primary);
+            background: transparent;
+            border: none;
         }
 
         select:focus, input:focus, textarea:focus {
@@ -312,8 +390,8 @@
             background: var(--primary);
             color: white;
             border: none;
-            padding: 0.88rem 1.4rem;
-            font-size: 0.96rem;
+            padding: 0.85rem 1.35rem;
+            font-size: 0.95rem;
             border-radius: 0.65rem;
             cursor: pointer;
             font-weight: 600;
@@ -340,7 +418,6 @@
             display: none !important;
         }
 
-        /* Wizard & Roadmap */
         .wizard-step {
             display: none;
             background: var(--soft-bg);
@@ -351,13 +428,13 @@
 
         .wizard-step.active-step {
             display: block;
-            animation: fadeIn 0.25s ease-out;
+            animation: fadeIn 0.24s ease-out;
         }
 
         .wizard-buttons {
             display: flex;
             justify-content: space-between;
-            margin-top: 1.6rem;
+            margin-top: 1.5rem;
             gap: 1rem;
         }
 
@@ -367,7 +444,7 @@
             background: var(--soft-bg);
             border-radius: 999px;
             overflow: hidden;
-            margin: 1rem 0 1.8rem 0;
+            margin: 0.9rem 0 1.7rem 0;
             border: 1px solid var(--line-color);
         }
 
@@ -383,13 +460,9 @@
             border: 1px solid var(--line-color);
             border-left: 5px solid var(--primary);
             border-radius: 0.85rem;
-            padding: 1.35rem 1.5rem;
-            margin-bottom: 1.1rem;
+            padding: 1.3rem 1.45rem;
+            margin-bottom: 1.05rem;
             transition: transform 0.18s ease, opacity 0.2s ease;
-        }
-
-        .roadmap-card:hover {
-            transform: translateX(3px);
         }
 
         .roadmap-card.completed {
@@ -398,17 +471,17 @@
         }
 
         .roadmap-card input[type="checkbox"] {
-            width: 1.25rem;
-            height: 1.25rem;
+            width: 1.2rem;
+            height: 1.2rem;
             cursor: pointer;
             accent-color: var(--primary);
             margin-top: 2px;
         }
 
         .step-content {
-            margin-top: 0.75rem;
+            margin-top: 0.7rem;
             line-height: 1.55;
-            padding-left: 2.15rem;
+            padding-left: 2.1rem;
         }
 
         .checklist-item {
@@ -416,13 +489,8 @@
             align-items: center;
             gap: 0.5rem;
             margin-top: 0.35rem;
-            font-size: 0.92rem;
+            font-size: 0.91rem;
             color: var(--text-muted);
-        }
-
-        /* Répertoire */
-        .search-bar-container {
-            margin-bottom: 1.2rem;
         }
 
         .filter-buttons {
@@ -430,15 +498,15 @@
             gap: 0.5rem;
             flex-wrap: wrap;
             justify-content: center;
-            margin-bottom: 1.4rem;
+            margin: 1.2rem 0 1.4rem;
         }
 
         .filter-btn {
             background: var(--soft-bg);
             border: 1px solid var(--line-color);
-            padding: 0.5rem 1rem;
+            padding: 0.48rem 0.95rem;
             border-radius: 2rem;
-            font-size: 0.84rem;
+            font-size: 0.83rem;
             font-weight: 600;
             color: var(--text-muted);
             cursor: pointer;
@@ -454,44 +522,38 @@
         .resource-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 1.2rem;
-            margin-top: 1.2rem;
+            gap: 1.15rem;
         }
 
         .resource-card {
             background: var(--soft-bg);
             border: 1px solid var(--line-color);
             border-radius: 0.9rem;
-            padding: 1.25rem;
+            padding: 1.2rem;
             transition: transform 0.2s ease, border-color 0.2s ease;
         }
 
         .resource-card:hover {
-            transform: translateY(-3px);
+            transform: translateY(-2px);
             border-color: var(--primary);
         }
 
         .resource-card h4 {
             margin-top: 0;
             color: var(--primary);
-            margin-bottom: 0.65rem;
+            margin-bottom: 0.6rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            font-size: 1rem;
+            font-size: 0.98rem;
         }
 
         .fav-btn {
             background: none;
             border: none;
-            font-size: 1.3rem;
+            font-size: 1.25rem;
             cursor: pointer;
             color: #a8a29e;
-            transition: transform 0.15s ease, color 0.2s ease;
-        }
-
-        .fav-btn:hover {
-            transform: scale(1.15);
         }
 
         .fav-btn.is-fav {
@@ -499,15 +561,11 @@
         }
 
         .resource-card ul {
-            padding-left: 1.15rem;
+            padding-left: 1.1rem;
             margin: 0.4rem 0;
-            font-size: 0.9rem;
+            font-size: 0.89rem;
             color: var(--text-muted);
             line-height: 1.5;
-        }
-
-        .resource-card li {
-            margin-bottom: 0.45rem;
         }
 
         .resource-card a {
@@ -520,35 +578,34 @@
             text-decoration: underline;
         }
 
-        /* Outils & Vie Quotidienne */
         .tools-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 1.4rem;
-            margin-top: 1.4rem;
+            gap: 1.35rem;
+            margin-top: 1.3rem;
         }
 
         .tool-card {
             background: var(--soft-bg);
             border: 1px solid var(--line-color);
             border-radius: 1rem;
-            padding: 1.5rem;
+            padding: 1.45rem;
         }
 
         .tool-card h3 {
             margin-top: 0;
             color: var(--primary);
-            font-size: 1.12rem;
-            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+            margin-bottom: 0.45rem;
         }
 
         .budget-breakdown {
-            margin-top: 0.85rem;
+            margin-top: 0.8rem;
             font-size: 0.84rem;
             color: var(--text-muted);
             display: flex;
             flex-direction: column;
-            gap: 0.35rem;
+            gap: 0.3rem;
         }
 
         .budget-row {
@@ -556,13 +613,37 @@
             justify-content: space-between;
         }
 
+        .doc-check-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin-top: 0.6rem;
+        }
+
+        .doc-check-item {
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+            background: var(--card-bg);
+            border: 1px solid var(--line-color);
+            padding: 0.6rem 0.75rem;
+            border-radius: 0.6rem;
+            font-size: 0.87rem;
+            cursor: pointer;
+        }
+
+        .doc-check-item input {
+            accent-color: var(--primary);
+            width: 1.05rem;
+            height: 1.05rem;
+        }
+
         .faq-container {
             display: flex;
             flex-direction: column;
-            gap: 0.6rem;
-            max-height: 330px;
+            gap: 0.55rem;
+            max-height: 310px;
             overflow-y: auto;
-            padding-right: 4px;
         }
 
         .faq-item {
@@ -576,23 +657,23 @@
             background: none;
             border: none;
             width: 100%;
-            padding: 0.85rem 0.95rem;
+            padding: 0.82rem 0.9rem;
             text-align: left;
             font-weight: 600;
             cursor: pointer;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            font-size: 0.88rem;
+            font-size: 0.87rem;
             color: var(--text-color);
         }
 
         .faq-answer {
-            padding: 0 0.95rem 0.9rem 0.95rem;
-            font-size: 0.85rem;
+            padding: 0 0.9rem 0.85rem 0.9rem;
+            font-size: 0.84rem;
             color: var(--text-muted);
             display: none;
-            line-height: 1.55;
+            line-height: 1.5;
         }
 
         .faq-item.active .faq-answer {
@@ -602,10 +683,10 @@
         .lexique-item {
             background: var(--card-bg);
             border-left: 4px solid var(--primary);
-            padding: 0.75rem 0.9rem;
+            padding: 0.72rem 0.85rem;
             border-radius: 0.45rem;
-            margin-bottom: 0.75rem;
-            font-size: 0.88rem;
+            margin-bottom: 0.7rem;
+            font-size: 0.87rem;
             border-top: 1px solid var(--line-color);
             border-right: 1px solid var(--line-color);
             border-bottom: 1px solid var(--line-color);
@@ -614,32 +695,31 @@
         .lexique-item strong {
             color: var(--primary);
             display: block;
-            margin-bottom: 0.2rem;
+            margin-bottom: 0.18rem;
         }
 
         .alert-badge {
-            margin-top: 0.85rem;
-            padding: 0.8rem 0.9rem;
+            margin-top: 0.75rem;
+            padding: 0.75rem 0.85rem;
             border-radius: 0.65rem;
             background: var(--primary-soft);
             border: 1px solid var(--border-color);
-            font-size: 0.86rem;
+            font-size: 0.85rem;
             line-height: 1.45;
         }
 
-        /* To-Do List */
         .todo-section {
-            margin-top: 2.5rem;
+            margin-top: 2.3rem;
             background: var(--soft-bg);
             border: 1px solid var(--line-color);
             border-radius: 1rem;
-            padding: 1.5rem;
+            padding: 1.45rem;
         }
 
         .todo-form {
             display: flex;
             gap: 0.75rem;
-            margin-bottom: 1.1rem;
+            margin-bottom: 1rem;
             flex-wrap: wrap;
         }
 
@@ -649,7 +729,7 @@
             margin: 0;
             display: flex;
             flex-direction: column;
-            gap: 0.7rem;
+            gap: 0.65rem;
         }
 
         .todo-item {
@@ -657,7 +737,7 @@
             justify-content: space-between;
             align-items: center;
             background: var(--card-bg);
-            padding: 0.75rem 1rem;
+            padding: 0.72rem 0.95rem;
             border-radius: 0.6rem;
             border: 1px solid var(--line-color);
             gap: 0.6rem;
@@ -672,7 +752,7 @@
             background: #ffe4e6;
             color: #e11d48;
             border: none;
-            padding: 0.4rem 0.75rem;
+            padding: 0.38rem 0.72rem;
             border-radius: 0.45rem;
             cursor: pointer;
             font-size: 0.8rem;
@@ -683,8 +763,8 @@
             background: #fff1f2;
             border: 1px solid #fecdd3;
             border-radius: 0.9rem;
-            padding: 1.4rem;
-            margin-top: 2.2rem;
+            padding: 1.35rem;
+            margin-top: 2rem;
             color: #2d2625;
         }
 
@@ -697,13 +777,13 @@
         .emergency-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-            gap: 0.9rem;
-            margin-top: 0.9rem;
+            gap: 0.85rem;
+            margin-top: 0.85rem;
         }
 
         .emergency-card {
             background: var(--card-bg);
-            padding: 0.85rem;
+            padding: 0.8rem;
             border-radius: 0.65rem;
             border: 1px solid var(--line-color);
             text-align: center;
@@ -711,7 +791,7 @@
 
         .emergency-card strong {
             display: block;
-            font-size: 1.1rem;
+            font-size: 1.08rem;
             color: #e11d48;
         }
 
@@ -723,31 +803,26 @@
             background: var(--primary);
             color: white;
             border: none;
-            width: 58px;
-            height: 58px;
+            width: 56px;
+            height: 56px;
             border-radius: 50%;
-            font-size: 1.65rem;
+            font-size: 1.6rem;
             cursor: pointer;
-            box-shadow: 0 10px 25px rgba(219, 39, 119, 0.38);
+            box-shadow: 0 10px 25px rgba(219, 39, 119, 0.36);
             z-index: 1001;
             display: flex;
             align-items: center;
             justify-content: center;
-            transition: transform 0.2s ease;
-        }
-
-        .chat-toggle-btn:hover {
-            transform: scale(1.07);
         }
 
         .chat-window {
             position: fixed;
-            bottom: 90px;
+            bottom: 86px;
             right: 20px;
-            width: 380px;
+            width: 375px;
             max-width: calc(100vw - 36px);
-            height: 510px;
-            max-height: calc(100vh - 115px);
+            height: 500px;
+            max-height: calc(100vh - 110px);
             background: var(--card-bg);
             border: 1px solid var(--border-color);
             border-radius: 1.05rem;
@@ -756,22 +831,16 @@
             flex-direction: column;
             z-index: 1002;
             overflow: hidden;
-            animation: slideUp 0.24s ease-out;
         }
 
         .chat-window.open {
             display: flex;
         }
 
-        @keyframes slideUp {
-            from { opacity: 0; transform: translateY(12px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
         .chat-header {
             background: var(--primary);
             color: white;
-            padding: 0.9rem 1rem;
+            padding: 0.85rem 1rem;
             font-weight: 700;
             display: flex;
             justify-content: space-between;
@@ -782,76 +851,51 @@
             background: none;
             border: none;
             color: white;
-            font-size: 1.35rem;
+            font-size: 1.3rem;
             cursor: pointer;
-            line-height: 1;
         }
 
         .chat-messages {
             flex: 1;
-            padding: 0.95rem;
+            padding: 0.9rem;
             overflow-y: auto;
             display: flex;
             flex-direction: column;
-            gap: 0.8rem;
+            gap: 0.75rem;
             background: var(--soft-bg);
         }
 
         .message-wrap {
             display: flex;
             flex-direction: column;
-            gap: 0.25rem;
+            gap: 0.22rem;
             max-width: 86%;
         }
 
-        .message-wrap.user {
-            align-self: flex-end;
-            align-items: flex-end;
-        }
-
-        .message-wrap.ai {
-            align-self: flex-start;
-            align-items: flex-start;
-        }
+        .message-wrap.user { align-self: flex-end; align-items: flex-end; }
+        .message-wrap.ai { align-self: flex-start; align-items: flex-start; }
 
         .message {
-            padding: 0.72rem 0.95rem;
+            padding: 0.7rem 0.9rem;
             border-radius: 0.85rem;
-            font-size: 0.87rem;
-            line-height: 1.48;
+            font-size: 0.86rem;
+            line-height: 1.45;
             white-space: pre-wrap;
         }
 
-        .message.user {
-            background: var(--primary);
-            color: white;
-            border-bottom-right-radius: 0.2rem;
-        }
-
-        .message.ai {
-            background: var(--card-bg);
-            color: var(--text-color);
-            border: 1px solid var(--line-color);
-            border-bottom-left-radius: 0.2rem;
-        }
+        .message.user { background: var(--primary); color: white; border-bottom-right-radius: 0.2rem; }
+        .message.ai { background: var(--card-bg); color: var(--text-color); border: 1px solid var(--line-color); border-bottom-left-radius: 0.2rem; }
 
         .copy-msg-btn {
             background: none;
             border: none;
             color: var(--text-muted);
-            font-size: 0.73rem;
+            font-size: 0.72rem;
             cursor: pointer;
-            padding: 0.1rem 0.35rem;
-            border-radius: 0.35rem;
-        }
-
-        .copy-msg-btn:hover {
-            color: var(--primary);
-            background: var(--primary-soft);
         }
 
         .chat-suggestions {
-            padding: 0.55rem 0.8rem;
+            padding: 0.5rem 0.75rem;
             background: var(--card-bg);
             border-top: 1px solid var(--line-color);
             display: flex;
@@ -864,12 +908,11 @@
             background: var(--primary-soft);
             color: var(--primary);
             border: 1px solid var(--border-color);
-            padding: 0.32rem 0.68rem;
+            padding: 0.3rem 0.65rem;
             border-radius: 1rem;
-            font-size: 0.74rem;
+            font-size: 0.73rem;
             cursor: pointer;
             font-weight: 600;
-            transition: all 0.18s ease;
         }
 
         .suggestion-chip:hover {
@@ -878,7 +921,7 @@
         }
 
         .chat-input-area {
-            padding: 0.75rem;
+            padding: 0.7rem;
             background: var(--card-bg);
             border-top: 1px solid var(--line-color);
             display: flex;
@@ -887,25 +930,24 @@
 
         .chat-input-area input {
             flex: 1;
-            padding: 0.6rem 0.75rem;
+            padding: 0.58rem 0.72rem;
             border-radius: 0.55rem;
             border: 1px solid var(--line-color);
             background: var(--soft-bg);
             color: var(--text-color);
-            font-size: 0.88rem;
+            font-size: 0.86rem;
         }
 
         .chat-input-area button {
             background: var(--primary);
             color: white;
             border: none;
-            padding: 0.6rem 0.95rem;
+            padding: 0.58rem 0.9rem;
             border-radius: 0.55rem;
             cursor: pointer;
             font-weight: 600;
         }
 
-        /* Toast discret */
         .toast-banner {
             position: fixed;
             bottom: 22px;
@@ -914,14 +956,14 @@
             background: var(--card-bg);
             color: var(--text-color);
             border: 1px solid var(--primary);
-            padding: 0.7rem 1.2rem;
+            padding: 0.68rem 1.15rem;
             border-radius: 999px;
-            font-size: 0.86rem;
+            font-size: 0.85rem;
             font-weight: 600;
             box-shadow: var(--shadow);
             opacity: 0;
             pointer-events: none;
-            transition: opacity 0.22s ease, transform 0.22s ease;
+            transition: opacity 0.2s ease, transform 0.2s ease;
             z-index: 1500;
         }
 
@@ -931,9 +973,10 @@
         }
 
         @media (max-width: 640px) {
-            header { padding: 0.95rem 1.1rem; }
-            main { width: 95%; padding: 1.3rem; margin: 1.2rem auto; }
-            h1 { font-size: 1.5rem; }
+            header { padding: 0.85rem 1rem; }
+            .user-badge { display: none; }
+            main { width: 95%; padding: 1.25rem; margin: 1.1rem auto; }
+            h1 { font-size: 1.48rem; }
             .stepper-pills { grid-template-columns: repeat(2, 1fr); }
         }
     </style>
@@ -994,18 +1037,34 @@
 
     <header>
         <div class="logo">🌸 Guide Étudiant Algérie-France</div>
-        <div class="user-panel">
-            <span id="user-display">Mode Visiteur libre</span>
-            <button id="theme-toggle-btn" class="theme-btn" onclick="toggleTheme()">🌙 Sombre</button>
-            <button id="auth-action-btn" class="login-trigger-btn" onclick="toggleAuthModal(true)">Se connecter</button>
+        <div class="header-right">
+            <span id="user-display" class="user-badge">Visiteur</span>
+            <button id="burger-btn" class="burger-btn" onclick="toggleBurgerMenu(event)" aria-label="Menu rapide" aria-expanded="false">
+                <span class="burger-line"></span>
+                <span class="burger-line"></span>
+                <span class="burger-line"></span>
+            </button>
+            <div id="burger-menu" class="burger-menu" role="menu">
+                <div class="burger-section-label">Sections</div>
+                <button class="burger-item" onclick="burgerGoTab('tab-diagnostic')">🚀 Diagnostic & Roadmap</button>
+                <button class="burger-item" onclick="burgerGoTab('tab-repertoire')">📚 Répertoire & Favoris</button>
+                <button class="burger-item" onclick="burgerGoTab('tab-vie-quotidienne')">☕ Vie Quotidienne & Outils</button>
+                <button class="burger-item" onclick="burgerScrollTo('todo-section')">📝 Mon Carnet (To-Do)</button>
+                <div class="burger-divider"></div>
+                <div class="burger-section-label">Actions</div>
+                <button class="burger-item" onclick="toggleChat(); closeBurgerMenu();">💬 Ouvrir l'aide rapide</button>
+                <button class="burger-item" id="burger-theme-btn" onclick="toggleTheme(); closeBurgerMenu();">🌙 Passer en mode sombre</button>
+                <button class="burger-item" id="burger-auth-btn" onclick="closeBurgerMenu(); handleBurgerAuthClick();">🔐 Se connecter</button>
+                <button class="burger-item" onclick="closeBurgerMenu(); resetLocalData();">♻️ Réinitialiser données locales</button>
+            </div>
         </div>
     </header>
 
     <main>
         <div class="portal-tabs">
-            <button class="tab-btn active" onclick="switchTab('tab-diagnostic', this)">🚀 Diagnostic & Roadmap</button>
-            <button class="tab-btn" onclick="switchTab('tab-repertoire', this)">📚 Répertoire & Favoris</button>
-            <button class="tab-btn" onclick="switchTab('tab-vie-quotidienne', this)">☕ Vie Quotidienne & Outils</button>
+            <button class="tab-btn active" data-tab="tab-diagnostic" onclick="switchTab('tab-diagnostic', this)">🚀 Diagnostic & Roadmap</button>
+            <button class="tab-btn" data-tab="tab-repertoire" onclick="switchTab('tab-repertoire', this)">📚 Répertoire & Favoris</button>
+            <button class="tab-btn" data-tab="tab-vie-quotidienne" onclick="switchTab('tab-vie-quotidienne', this)">☕ Vie Quotidienne & Outils</button>
         </div>
 
         <!-- ONGLET 1 : DIAGNOSTIC & ROADMAP -->
@@ -1175,13 +1234,13 @@
         <!-- ONGLET 3 : VIE QUOTIDIENNE & OUTILS -->
         <div id="tab-vie-quotidienne" class="tab-content">
             <h2>☕ Vie Quotidienne, Post-Arrivée & Outils</h2>
-            <p class="hero-subtitle">Simule ton budget mensuel, vérifie les repères clés et anticipe tes échéances administratives.</p>
+            <p class="hero-subtitle">Simule ton budget, vérifie tes pièces clés, anticipe tes échéances et gère ton rythme de travail (limite 803h/an).</p>
 
             <div class="tools-grid">
                 <!-- 1. Simulateur de Budget -->
                 <div class="tool-card">
                     <h3>💰 Simulateur de Budget Mensuel</h3>
-                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">Ajuste tes postes pour voir ton estimation et leur part du budget.</p>
+                    <p style="font-size: 0.84rem; color: var(--text-muted); margin-bottom: 0.9rem;">Ajuste tes postes pour voir ton estimation et leur part du budget.</p>
                     <div class="input-group">
                         <label>Loyer HC (€) :</label>
                         <input type="number" id="b-loyer" value="450" oninput="calculateFullBudget()">
@@ -1202,24 +1261,25 @@
                         <label>Assurance habitation & Mutuelle santé (€) :</label>
                         <input type="number" id="b-assur" value="25" oninput="calculateFullBudget()">
                     </div>
-                    <div style="background: var(--primary-soft); padding: 1rem; border-radius: 0.7rem; border: 1px solid var(--border-color); text-align: center; margin-top: 1rem;">
-                        <strong>Total mensuel estimé : <span id="b-total" style="color: var(--primary); font-size: 1.25rem;">773 €</span></strong>
+                    <div style="background: var(--primary-soft); padding: 0.95rem; border-radius: 0.7rem; border: 1px solid var(--border-color); text-align: center; margin-top: 0.9rem;">
+                        <strong>Total mensuel estimé : <span id="b-total" style="color: var(--primary); font-size: 1.22rem;">773 €</span></strong>
                     </div>
                     <div class="budget-breakdown" id="b-breakdown"></div>
                 </div>
 
-                <!-- 2. Solidarité, Emploi & Rappel ANEF -->
+                <!-- 2. Repère Travail 803h & Rappel ANEF -->
                 <div class="tool-card">
-                    <h3>🤝 Solidarité, Emploi & Échéances</h3>
-                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.9rem;">Repères essentiels et calcul de rappel de renouvellement.</p>
-                    <ul style="font-size: 0.88rem; color: var(--text-muted); padding-left: 1.15rem; line-height: 1.6; margin-top: 0;">
-                        <li><strong>Travail étudiant :</strong> limite de <strong>803 heures par an</strong> (50 % de la durée légale) pour les étudiants algériens.</li>
-                        <li><strong>Aide alimentaire :</strong> épiceries solidaires étudiantes (Cop1, Linkee, Restos du Cœur).</li>
-                        <li><strong>Santé psychologique :</strong> dispositif <a href="https://santepsy.etudiant.gouv.fr/" target="_blank" style="color: var(--primary);">SantéPsy Étudiant</a>.</li>
-                    </ul>
+                    <h3>⏱️ Rythme Travail (803h) & Échéances</h3>
+                    <p style="font-size: 0.84rem; color: var(--text-muted); margin-bottom: 0.85rem;">Pour un étudiant algérien, la limite annuelle de travail est de <strong>803 heures</strong>.</p>
+
+                    <div class="input-group">
+                        <label for="weekly-hours-slider">Rythme hebdomadaire estimé : <strong id="weekly-hours-label">15 h / semaine</strong></label>
+                        <input type="range" id="weekly-hours-slider" min="5" max="25" step="1" value="15" oninput="updateHoursSimulation()">
+                    </div>
+                    <div id="hours-simulation-box" class="alert-badge"></div>
 
                     <div class="input-group" style="margin-top: 1rem;">
-                        <label for="expiry-date">Date d'expiration de ton titre / visa (rappel 3 mois avant) :</label>
+                        <label for="expiry-date">Date d'expiration titre / visa (rappel ANEF 3 mois avant) :</label>
                         <input type="date" id="expiry-date" onchange="updateExpiryReminder()">
                     </div>
                     <div id="expiry-reminder" class="alert-badge">
@@ -1227,28 +1287,26 @@
                     </div>
                 </div>
 
-                <!-- 3. Lexique Administratif -->
+                <!-- 3. Check-list Rapide de Pièces -->
                 <div class="tool-card">
-                    <h3>📖 Lexique Administratif Français</h3>
-                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.9rem;">Les termes demandés dans les dossiers en France.</p>
-                    <div class="lexique-item">
-                        <strong>Quittance de loyer</strong>
-                        Justificatif mensuel du propriétaire attestant du paiement du loyer et des charges.
-                    </div>
-                    <div class="lexique-item">
-                        <strong>Attestation sur l'honneur</strong>
-                        Déclaration écrite signée certifiant une situation (ex. hébergement chez un proche).
-                    </div>
-                    <div class="lexique-item">
-                        <strong>Justificatif de domicile</strong>
-                        Facture récente d'énergie/eau ou quittance de loyer de moins de 3 mois.
+                    <h3>📁 Check-list Pièces Essentielles</h3>
+                    <p style="font-size: 0.84rem; color: var(--text-muted); margin-bottom: 0.6rem;">Coche les documents prêts dans ton dossier (numériques et originaux).</p>
+                    <div class="doc-check-list" id="doc-check-list">
+                        <label class="doc-check-item"><input type="checkbox" data-doc="passeport" onchange="saveDocChecklist()"> Passeport & visa / titre en cours de validité</label>
+                        <label class="doc-check-item"><input type="checkbox" data-doc="finances" onchange="saveDocChecklist()"> Justificatifs de ressources (AVI, garant ou bourse)</label>
+                        <label class="doc-check-item"><input type="checkbox" data-doc="logement" onchange="saveDocChecklist()"> Bail, attestation d'hébergement ou Visale</label>
+                        <label class="doc-check-item"><input type="checkbox" data-doc="cvec" onchange="saveDocChecklist()"> Attestation CVEC & certificat de scolarité</label>
+                        <label class="doc-check-item"><input type="checkbox" data-doc="rib" onchange="saveDocChecklist()"> RIB français & justificatif de domicile récent</label>
                     </div>
                 </div>
 
-                <!-- 4. FAQ -->
+                <!-- 4. Lexique & FAQ -->
                 <div class="tool-card">
-                    <h3>❓ FAQ & Questions Fréquentes</h3>
-                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.9rem;">Clique sur une question pour afficher la réponse.</p>
+                    <h3>📖 Lexique & FAQ Rapide</h3>
+                    <div class="lexique-item">
+                        <strong>Quittance de loyer</strong>
+                        Justificatif mensuel du propriétaire prouvant le paiement du loyer et des charges.
+                    </div>
                     <div class="faq-container">
                         <div class="faq-item">
                             <button class="faq-question" onclick="toggleFaq(this)">Qu'est-ce que la CVEC ? <span>▼</span></button>
@@ -1268,9 +1326,9 @@
         </div>
 
         <!-- TO-DO LIST PERSONNELLE -->
-        <div class="todo-section">
+        <div id="todo-section" class="todo-section">
             <h2>📝 Mon Carnet Personnel (To-Do List & Révisions)</h2>
-            <p style="font-size: 0.9rem; color: var(--text-muted);">Connecte-toi pour enregistrer tes tâches et les garder d'une visite à l'autre.</p>
+            <p style="font-size: 0.88rem; color: var(--text-muted);">Connecte-toi pour enregistrer tes tâches et les garder d'une visite à l'autre.</p>
             <form class="todo-form" onsubmit="addTodo(event)">
                 <input type="text" id="todo-input" placeholder="Ajouter une tâche (ex : Déposer mon dossier CAF)..." required style="flex: 1; min-width: 220px;">
                 <button type="submit" class="btn" style="width: auto; min-width: 130px;">Ajouter</button>
@@ -1281,7 +1339,7 @@
         <!-- CONTACT FORMSPREE -->
         <div class="tool-card" style="margin-top: 2rem;">
             <h3>✉️ Contact & Support Direct</h3>
-            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">Une question spécifique ou un retour sur le site ? Écris-nous.</p>
+            <p style="font-size: 0.84rem; color: var(--text-muted); margin-bottom: 0.9rem;">Une question spécifique ou un retour sur le site ? Écris-nous.</p>
             <form action="https://formspree.io/f/maeqlnre" method="POST" onsubmit="handleContactForm(event)">
                 <div class="input-group">
                     <label for="contact-name">Ton Email :</label>
@@ -1291,13 +1349,13 @@
                     <label for="contact-msg">Ton Message :</label>
                     <textarea name="message" id="contact-msg" rows="3" required placeholder="Ex: J'ai une question concernant mon dossier..."></textarea>
                 </div>
-                <button type="submit" class="btn" style="padding: 0.75rem;">Envoyer le message</button>
+                <button type="submit" class="btn" style="padding: 0.72rem;">Envoyer le message</button>
             </form>
         </div>
 
         <!-- URGENCES -->
         <div class="emergency-box">
-            <h2 style="color: #e11d48; margin-bottom: 0.4rem; font-size: 1.15rem;">🚨 Numéros d'Urgence en France</h2>
+            <h2 style="color: #e11d48; margin-bottom: 0.4rem; font-size: 1.12rem;">🚨 Numéros d'Urgence en France</h2>
             <div class="emergency-grid">
                 <div class="emergency-card"><strong>112</strong><span>Urgence UE</span></div>
                 <div class="emergency-card"><strong>15</strong><span>SAMU</span></div>
@@ -1316,19 +1374,61 @@
             clearTimeout(toastTimer);
             toastTimer = setTimeout(() => {
                 toast.classList.remove('show');
-            }, 2600);
+            }, 2500);
+        }
+
+        // --- MENU BURGER ---
+        function toggleBurgerMenu(event) {
+            if (event) event.stopPropagation();
+            const menu = document.getElementById('burger-menu');
+            const btn = document.getElementById('burger-btn');
+            const isOpen = menu.classList.toggle('open');
+            btn.classList.toggle('open', isOpen);
+            btn.setAttribute('aria-expanded', String(isOpen));
+        }
+
+        function closeBurgerMenu() {
+            const menu = document.getElementById('burger-menu');
+            const btn = document.getElementById('burger-btn');
+            menu.classList.remove('open');
+            btn.classList.remove('open');
+            btn.setAttribute('aria-expanded', 'false');
+        }
+
+        document.addEventListener('click', (event) => {
+            const menu = document.getElementById('burger-menu');
+            const btn = document.getElementById('burger-btn');
+            if (menu && btn && !menu.contains(event.target) && !btn.contains(event.target)) {
+                closeBurgerMenu();
+            }
+        });
+
+        function burgerGoTab(tabId) {
+            const targetTabBtn = document.querySelector(`.tab-btn[data-tab="${tabId}"]`);
+            switchTab(tabId, targetTabBtn);
+            closeBurgerMenu();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function burgerScrollTo(elementId) {
+            closeBurgerMenu();
+            const el = document.getElementById(elementId);
+            if (el) el.scrollIntoView({ behavior: 'smooth' });
         }
 
         function toggleTheme() {
             const isDark = document.body.classList.toggle('dark-mode');
-            localStorage.setItem('guide_theme', isDark ? 'dark' : 'light');
-            updateThemeButton();
+            localStorage.setItem('guide_v3_theme', isDark ? 'dark' : 'light');
+            updateThemeLabels();
+            showToast(isDark ? "Mode sombre activé" : "Mode clair activé");
         }
 
-        function updateThemeButton() {
-            const btn = document.getElementById('theme-toggle-btn');
+        function updateThemeLabels() {
             const isDark = document.body.classList.contains('dark-mode');
-            btn.textContent = isDark ? '☀️ Clair' : '🌙 Sombre';
+            const burgerThemeBtn = document.getElementById('burger-theme-btn');
+            if (burgerThemeBtn) {
+                burgerThemeBtn.textContent = isDark ? '☀️ Passer en mode clair' : '🌙 Passer en mode sombre';
+            }
         }
 
         function switchTab(tabId, btn) {
@@ -1395,10 +1495,7 @@
         ];
 
         function normalizeText(text) {
-            return text
-                .toLowerCase()
-                .normalize("NFD")
-                .replace(/[\u0300-\u036f]/g, "");
+            return text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
         }
 
         function getLocalReply(rawText) {
@@ -1464,9 +1561,7 @@
         }
 
         function handleChatKey(e) {
-            if (e.key === 'Enter') {
-                sendChatMessage();
-            }
+            if (e.key === 'Enter') sendChatMessage();
         }
 
         function sendPresetQuery(queryText) {
@@ -1478,7 +1573,6 @@
             const inputField = document.getElementById('chat-input');
             const userText = inputField.value.trim();
             if (!userText) return;
-
             appendMessage('user', userText);
             inputField.value = '';
             appendMessage('ai', getLocalReply(userText));
@@ -1486,23 +1580,43 @@
 
         // --- AUTHENTIFICATION ---
         document.addEventListener("DOMContentLoaded", () => {
-            if (localStorage.getItem('guide_theme') === 'dark') {
+            if (localStorage.getItem('guide_v3_theme') === 'dark') {
                 document.body.classList.add('dark-mode');
             }
-            updateThemeButton();
+            updateThemeLabels();
 
             const currentUser = localStorage.getItem('v3_current_user');
             if (currentUser) {
                 updateUserUI(currentUser);
+            } else {
+                updateBurgerAuthLabel(false);
             }
             loadTodos();
             loadFavorites();
+            loadDocChecklist();
             calculateFullBudget();
+            updateHoursSimulation();
         });
 
         function toggleAuthModal(show) {
             const modal = document.getElementById('auth-modal');
             show ? modal.classList.add('show') : modal.classList.remove('show');
+        }
+
+        function handleBurgerAuthClick() {
+            const currentUser = localStorage.getItem('v3_current_user');
+            if (currentUser) {
+                logout();
+            } else {
+                toggleAuthModal(true);
+            }
+        }
+
+        function updateBurgerAuthLabel(isLoggedIn) {
+            const burgerAuthBtn = document.getElementById('burger-auth-btn');
+            if (burgerAuthBtn) {
+                burgerAuthBtn.textContent = isLoggedIn ? '🚪 Se déconnecter' : '🔐 Se connecter';
+            }
         }
 
         function handleAuth(e) {
@@ -1521,6 +1635,7 @@
                     toggleAuthModal(false);
                     loadTodos();
                     loadFavorites();
+                    loadDocChecklist();
                     showToast(`Bon retour, ${email}`);
                 } else {
                     alert("❌ Mot de passe incorrect pour cet email.");
@@ -1532,15 +1647,14 @@
                 toggleAuthModal(false);
                 loadTodos();
                 loadFavorites();
+                loadDocChecklist();
                 showToast(`Compte connecté : ${email}`);
             }
         }
 
         function updateUserUI(userEmail) {
             document.getElementById('user-display').innerText = `👤 ${userEmail}`;
-            const btn = document.getElementById('auth-action-btn');
-            btn.innerText = "Déconnexion";
-            btn.onclick = logout;
+            updateBurgerAuthLabel(true);
         }
 
         function logout() {
@@ -1551,6 +1665,23 @@
         function getUserKey(key) {
             const user = localStorage.getItem('v3_current_user');
             return user ? `${user}_${key}` : `guest_${key}`;
+        }
+
+        function resetLocalData() {
+            const keysToRemove = [
+                getUserKey('roadmap_progress'),
+                getUserKey('favorites'),
+                getUserKey('todos'),
+                getUserKey('doc_checklist')
+            ];
+            keysToRemove.forEach(k => localStorage.removeItem(k));
+            loadTodos();
+            loadFavorites();
+            loadDocChecklist();
+            if (!document.getElementById('roadmap-container').classList.contains('hidden')) {
+                renderSteps();
+            }
+            showToast("Données locales réinitialisées");
         }
 
         // --- WIZARD & ROADMAP ---
@@ -1570,13 +1701,8 @@
             updateStepperPills(targetStep);
         }
 
-        function nextWizardStep(current) {
-            jumpToWizardStep(current + 1);
-        }
-
-        function prevWizardStep(current) {
-            jumpToWizardStep(current - 1);
-        }
+        function nextWizardStep(current) { jumpToWizardStep(current + 1); }
+        function prevWizardStep(current) { jumpToWizardStep(current - 1); }
 
         function checkOther(selectId) {
             const select = document.getElementById(selectId);
@@ -1632,7 +1758,7 @@
                 card.innerHTML = `
                     <div style="display: flex; align-items: flex-start; gap: 0.9rem;">
                         <input type="checkbox" id="step-${index}" ${isChecked ? 'checked' : ''} onchange="toggleStep(${index})">
-                        <div><strong style="font-size: 1.03rem; color: var(--primary);">${step.title}</strong></div>
+                        <div><strong style="font-size: 1.02rem; color: var(--primary);">${step.title}</strong></div>
                     </div>
                     <div class="step-content">
                         <p style="margin: 0.25rem 0;">${step.desc}</p>
@@ -1751,7 +1877,7 @@
             });
         }
 
-        // --- OUTILS : BUDGET, RAPPEL ANEF, FAQ, CONTACT, TO-DO ---
+        // --- OUTILS : BUDGET, 803H, RAPPEL ANEF, PIÈCES ---
         function calculateFullBudget() {
             const items = [
                 { label: "Loyer HC", val: parseFloat(document.getElementById('b-loyer').value) || 0 },
@@ -1770,6 +1896,14 @@
             }).join('');
         }
 
+        function updateHoursSimulation() {
+            const weekly = parseInt(document.getElementById('weekly-hours-slider').value, 10) || 15;
+            document.getElementById('weekly-hours-label').textContent = `${weekly} h / semaine`;
+            const maxWeeks = Math.floor(803 / weekly);
+            const box = document.getElementById('hours-simulation-box');
+            box.innerHTML = `À <strong>${weekly} h/semaine</strong>, le plafond annuel de <strong>803 h</strong> correspond à environ <strong>${maxWeeks} semaines</strong> de travail sur l'année.`;
+        }
+
         function updateExpiryReminder() {
             const val = document.getElementById('expiry-date').value;
             const reminderEl = document.getElementById('expiry-reminder');
@@ -1786,9 +1920,23 @@
             reminderEl.innerHTML = `🗓️ Dépôt conseillé sur l'ANEF : <strong>à partir du ${formatted}</strong> (environ 3 mois avant l'expiration).`;
         }
 
+        function saveDocChecklist() {
+            const state = {};
+            document.querySelectorAll('#doc-check-list input[type="checkbox"]').forEach(cb => {
+                state[cb.getAttribute('data-doc')] = cb.checked;
+            });
+            localStorage.setItem(getUserKey('doc_checklist'), JSON.stringify(state));
+        }
+
+        function loadDocChecklist() {
+            const state = JSON.parse(localStorage.getItem(getUserKey('doc_checklist')) || '{}');
+            document.querySelectorAll('#doc-check-list input[type="checkbox"]').forEach(cb => {
+                cb.checked = Boolean(state[cb.getAttribute('data-doc')]);
+            });
+        }
+
         function toggleFaq(btn) {
-            const item = btn.parentElement;
-            item.classList.toggle('active');
+            btn.parentElement.classList.toggle('active');
         }
 
         async function handleContactForm(e) {
